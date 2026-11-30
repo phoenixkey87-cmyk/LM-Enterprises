@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-26T19:05:48Z",
+ "updated_at": "2026-11-30T22:40:54Z",
  "stale_hours": 120,
  "currency": "USD",
  "destinations": [
@@ -66,13 +66,13 @@
      "property_token": "ChgI29ag_8jE78LoARoLL2cvMTIxMXI3dDAQAQ",
      "link": "http://www.hotelgrandsaigon.com/",
      "rating": 4.4,
-     "review_count": 4183,
+     "review_count": 4190,
      "hotel_class": 5,
      "address": "8 Đồng Khởi, Sài Gòn, Hồ Chí Minh 70000, Vietnam",
-     "nightly_rate": 131,
-     "rate_check_in": "2027-01-10",
-     "rate_check_out": "2027-01-11",
-     "price_updated_at": "2026-11-26T19:05:48Z",
+     "nightly_rate": 126,
+     "rate_check_in": "2027-01-14",
+     "rate_check_out": "2027-01-15",
+     "price_updated_at": "2026-11-30T22:40:54Z",
      "calendar": [],
      "photos": [
       {
