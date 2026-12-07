@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T06:58:30Z",
+ "updated_at": "2026-12-07T22:57:28Z",
  "stale_hours": 120,
  "origin": "STL",
  "currency": "USD",
@@ -23,17 +23,17 @@
  ],
  "destinations": [
   {
-   "id": "/m/013yq",
-   "name": "Atlanta",
+   "id": "/m/02cl1",
+   "name": "Denver",
    "country": "United States",
-   "price": 76,
-   "start_date": "2026-12-25",
-   "end_date": "2027-01-01",
+   "price": 93,
+   "start_date": "2027-01-11",
+   "end_date": "2027-01-20",
    "stops": 0,
-   "flight_duration": 118,
+   "flight_duration": 149,
    "airline": "Frontier",
-   "airport": "ATL",
-   "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTJcNkmexDz0rCu-7-0YJxrxK3NHqgqxUPA1C0qPvCDWhAnwiP19PFPLWtxsLqtWO_AeB7NxseBEBBvUeZ2yKofiZWde-xYITCvjffRew",
+   "airport": "DEN",
+   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQQsldpQbHhRtEH2RkyVQPYzYmB9kzqzGZkO6MMgyiAMU6XGtCpyu-O1x7V0-GV9HyUUnMZNOY53zXEkCaT5z97sj5r45K4JLAGw3zR7g",
    "interests": [
     "beaches",
     "history",
@@ -46,7 +46,7 @@
    "id": "/m/0cv3w",
    "name": "Las Vegas",
    "country": "United States",
-   "price": 87,
+   "price": 124,
    "start_date": "2027-01-07",
    "end_date": "2027-01-14",
    "stops": 0,
@@ -66,11 +66,11 @@
    "id": "/m/0ply0",
    "name": "Orlando",
    "country": "United States",
-   "price": 135,
-   "start_date": "2027-01-21",
-   "end_date": "2027-01-28",
+   "price": 151,
+   "start_date": "2027-01-09",
+   "end_date": "2027-01-18",
    "stops": 0,
-   "flight_duration": 149,
+   "flight_duration": 147,
    "airline": "Frontier",
    "airport": "MCO",
    "thumbnail": "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcS3xnYk_lGP7Z8SnXNwAITWUnFAzk9EgdltcnifbUZ4YmM98UmHYrvAcE2BdOo4UqiROPXA25uWGlUJbglqLWoptWA76kEGZm09ppMA8A",
@@ -82,12 +82,207 @@
    "planned": false
   },
   {
+   "id": "/m/01_d4",
+   "name": "Chicago",
+   "country": "United States",
+   "price": 172,
+   "start_date": "2027-01-07",
+   "end_date": "2027-01-13",
+   "stops": 0,
+   "flight_duration": 70,
+   "airline": "Southwest",
+   "airport": "MDW",
+   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSJMxpnOjhPrxERWX-ArNulerDUMCP8pP6LE52vhHPK3QhmiftGGZsUyHM7HQ_Z8Ja1ZkAWje5IDSzlz3rianoBqOBuatJwnj4pUyEZlA",
+   "interests": [
+    "beaches",
+    "history",
+    "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/0fpzwf",
+   "name": "Minneapolis",
+   "country": "United States",
+   "price": 172,
+   "start_date": "2027-01-07",
+   "end_date": "2027-01-13",
+   "stops": 0,
+   "flight_duration": 95,
+   "airline": "Southwest",
+   "airport": "MSP",
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQgKPq5OvfOuwk9RCvQq9ApeB5ikeTqAfHJwdBr63N_77oAfP_CLM8Fvdjne3g6QILIAwoCdhHMvaLKdQyXnisztEeqfvzQ2dCckqSOCA",
+   "interests": [
+    "beaches",
+    "history",
+    "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/05jbn",
+   "name": "Nashville",
+   "country": "United States",
+   "price": 175,
+   "start_date": "2027-01-07",
+   "end_date": "2027-01-13",
+   "stops": 0,
+   "flight_duration": 65,
+   "airline": "Southwest",
+   "airport": "BNA",
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYmdqtS9aVjruOTl7F-iplOC2NZJpJRsa-Fpcx_Csa_r4_Di3IUUgcK54uCn8Dl8Rdk9CNiQgkw1IllIx8p4Q6NXQXifrZk2lH8iTItQ",
+   "interests": [
+    "beaches",
+    "history",
+    "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/04f_d",
+   "name": "Kansas City",
+   "country": "United States",
+   "price": 175,
+   "start_date": "2027-01-07",
+   "end_date": "2027-01-13",
+   "stops": 0,
+   "flight_duration": 70,
+   "airline": "Southwest",
+   "airport": "MCI",
+   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQ4U73bHdjOvChXftJ34d6_sh62OM32F4QXTyo4CanrvgLTgJKFv1rtiJWrhai6wxHXinSULywjlXDB8n1u4ruQEJh68HSHoT57RycOxg",
+   "interests": [
+    "beaches",
+    "history",
+    "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/01sn3",
+   "name": "Cleveland",
+   "country": "United States",
+   "price": 175,
+   "start_date": "2027-01-14",
+   "end_date": "2027-01-20",
+   "stops": 0,
+   "flight_duration": 95,
+   "airline": "Southwest",
+   "airport": "CLE",
+   "thumbnail": "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcSD7NGrBTxU3_-yJMj0EKBm4jNrwjuaaLACkHmlEX8rKxo6UzJgrl_Y6OV2Z_A5KqwBRYPBxrc4451we8P0Q2LXqxKjleyjkrnno43OyrM",
+   "interests": [
+    "history",
+    "outdoors"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/0f2r6",
+   "name": "Salt Lake City",
+   "country": "United States",
+   "price": 195,
+   "start_date": "2027-01-23",
+   "end_date": "2027-01-30",
+   "stops": 1,
+   "flight_duration": 336,
+   "airline": "Frontier",
+   "airport": "SLC",
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgCBt43Y9JWMNW7T-saSrEKCXAGtyEp3EC63ucyjKW1yxbPJExTfr2UtuuHr63TFw9reStlMMfdoBNVN4eAaMnKiJKzTWZa-9ge4W1QA",
+   "interests": [
+    "beaches",
+    "history",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/013yq",
+   "name": "Atlanta",
+   "country": "United States",
+   "price": 196,
+   "start_date": "2026-12-25",
+   "end_date": "2027-01-01",
+   "stops": 1,
+   "flight_duration": 832,
+   "airline": "Frontier",
+   "airport": "ATL",
+   "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTJcNkmexDz0rCu-7-0YJxrxK3NHqgqxUPA1C0qPvCDWhAnwiP19PFPLWtxsLqtWO_AeB7NxseBEBBvUeZ2yKofiZWde-xYITCvjffRew",
+   "interests": [
+    "beaches",
+    "history",
+    "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/071vr",
+   "name": "San Diego",
+   "country": "United States",
+   "price": 200,
+   "start_date": "2027-02-13",
+   "end_date": "2027-02-22",
+   "stops": 1,
+   "flight_duration": 416,
+   "airline": "Frontier",
+   "airport": "SAN",
+   "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSWdRnCnA_7DkojrSakc7HFLSxr7nUHYpZMHwUnc6h0Gdge67NClnTorOL-Daze0sXU3QOgG5mAK9MsEq-EM6hk1PvnQzRJLjN1Neepkg",
+   "interests": [
+    "beaches",
+    "history",
+    "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/0fsb8",
+   "name": "Charlotte",
+   "country": "United States",
+   "price": 203,
+   "start_date": "2027-01-18",
+   "end_date": "2027-01-25",
+   "stops": 1,
+   "flight_duration": 779,
+   "airline": "Frontier",
+   "airport": "CLT",
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7uDJdq03ZB7OtJ9JhbJzbc8esGHVUGnnfdjGeAHU8kcZiv3OaU8FKzOiGxv4UR7IZYCWVkuf5IDM_ngbXJKQ_3R-e8Bfkj8fsh4ge-A",
+   "interests": [
+    "beaches",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/0vzm",
+   "name": "Austin",
+   "country": "United States",
+   "price": 209,
+   "start_date": "2027-02-15",
+   "end_date": "2027-02-23",
+   "stops": 1,
+   "flight_duration": 130,
+   "airline": "Frontier and Southwest",
+   "airport": "AUS",
+   "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQzygn7hi_n902Emd0nYwScfyBxJanvyQKi2mxcoNgMS1BsOwBhKzucEGHtmGxgveqcvsadXDC0xRr4G-nyuBML3jn9kyI6HmFuP6TD2Q",
+   "interests": [
+    "beaches",
+    "history",
+    "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
    "id": "/m/0d6lp",
    "name": "San Francisco",
    "country": "United States",
-   "price": 148,
+   "price": 210,
    "start_date": "2027-02-21",
-   "end_date": "2027-03-01",
+   "end_date": "2027-03-02",
    "stops": 1,
    "flight_duration": 1010,
    "airline": "Frontier",
@@ -102,20 +297,42 @@
    "planned": false
   },
   {
-   "id": "/m/01sn3",
-   "name": "Cleveland",
+   "id": "/m/03l2n",
+   "name": "Houston",
    "country": "United States",
-   "price": 175,
-   "start_date": "2027-01-07",
-   "end_date": "2027-01-13",
-   "stops": 0,
-   "flight_duration": 95,
-   "airline": "Southwest",
-   "airport": "CLE",
-   "thumbnail": "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcSD7NGrBTxU3_-yJMj0EKBm4jNrwjuaaLACkHmlEX8rKxo6UzJgrl_Y6OV2Z_A5KqwBRYPBxrc4451we8P0Q2LXqxKjleyjkrnno43OyrM",
+   "price": 213,
+   "start_date": "2027-02-11",
+   "end_date": "2027-02-17",
+   "stops": 1,
+   "flight_duration": 139,
+   "airline": "Frontier and United",
+   "airport": "IAH",
+   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSLSVtDuQcEdJJS8RjGeZ5FuHs5RjCwjfwibZIvdVAvcV1TKpYtARXx7kWVQoPKbpKoEqcNtBRZsQ98h3-PnOGuNsC2fni2txiMCMVrtQ",
    "interests": [
+    "beaches",
     "history",
-    "outdoors"
+    "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/030qb3t",
+   "name": "Los Angeles",
+   "country": "United States",
+   "price": 225,
+   "start_date": "2027-02-13",
+   "end_date": "2027-02-22",
+   "stops": 1,
+   "flight_duration": 420,
+   "airline": "Frontier",
+   "airport": "LAX",
+   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTARk3fg4JrXocEwFZ__Vu1gTQq_0fAQykb5FfW16JDWxFEvSzsdWXG8thXEjtdTNrnGpD6L0OVyiRFQb3xGcQk6R1qWqf3S-SjvkZccA",
+   "interests": [
+    "beaches",
+    "history",
+    "outdoors",
+    "popular"
    ],
    "planned": false
   },
@@ -123,7 +340,7 @@
    "id": "/m/0d9jr",
    "name": "Seattle",
    "country": "United States",
-   "price": 178,
+   "price": 228,
    "start_date": "2027-01-28",
    "end_date": "2027-02-05",
    "stops": 1,
@@ -140,129 +357,10 @@
    "planned": false
   },
   {
-   "id": "/m/02cl1",
-   "name": "Denver",
-   "country": "United States",
-   "price": 178,
-   "start_date": "2027-01-23",
-   "end_date": "2027-01-29",
-   "stops": 0,
-   "flight_duration": 153,
-   "airline": "Frontier",
-   "airport": "DEN",
-   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQQsldpQbHhRtEH2RkyVQPYzYmB9kzqzGZkO6MMgyiAMU6XGtCpyu-O1x7V0-GV9HyUUnMZNOY53zXEkCaT5z97sj5r45K4JLAGw3zR7g",
-   "interests": [
-    "beaches",
-    "history",
-    "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/071vr",
-   "name": "San Diego",
-   "country": "United States",
-   "price": 196,
-   "start_date": "2027-02-20",
-   "end_date": "2027-03-01",
-   "stops": 1,
-   "flight_duration": 416,
-   "airline": "Frontier",
-   "airport": "SAN",
-   "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSWdRnCnA_7DkojrSakc7HFLSxr7nUHYpZMHwUnc6h0Gdge67NClnTorOL-Daze0sXU3QOgG5mAK9MsEq-EM6hk1PvnQzRJLjN1Neepkg",
-   "interests": [
-    "beaches",
-    "history",
-    "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/04f_d",
-   "name": "Kansas City",
-   "country": "United States",
-   "price": 204,
-   "start_date": "2026-12-28",
-   "end_date": "2027-01-05",
-   "stops": 0,
-   "flight_duration": 65,
-   "airline": "Southwest",
-   "airport": "MCI",
-   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQ4U73bHdjOvChXftJ34d6_sh62OM32F4QXTyo4CanrvgLTgJKFv1rtiJWrhai6wxHXinSULywjlXDB8n1u4ruQEJh68HSHoT57RycOxg",
-   "interests": [
-    "beaches",
-    "history",
-    "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/0f2r6",
-   "name": "Salt Lake City",
-   "country": "United States",
-   "price": 215,
-   "start_date": "2027-01-30",
-   "end_date": "2027-02-06",
-   "stops": 1,
-   "flight_duration": 336,
-   "airline": "Frontier",
-   "airport": "SLC",
-   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgCBt43Y9JWMNW7T-saSrEKCXAGtyEp3EC63ucyjKW1yxbPJExTfr2UtuuHr63TFw9reStlMMfdoBNVN4eAaMnKiJKzTWZa-9ge4W1QA",
-   "interests": [
-    "beaches",
-    "history",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/030qb3t",
-   "name": "Los Angeles",
-   "country": "United States",
-   "price": 223,
-   "start_date": "2027-02-11",
-   "end_date": "2027-02-17",
-   "stops": 1,
-   "flight_duration": 379,
-   "airline": "Frontier",
-   "airport": "LAX",
-   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTARk3fg4JrXocEwFZ__Vu1gTQq_0fAQykb5FfW16JDWxFEvSzsdWXG8thXEjtdTNrnGpD6L0OVyiRFQb3xGcQk6R1qWqf3S-SjvkZccA",
-   "interests": [
-    "beaches",
-    "history",
-    "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/05jbn",
-   "name": "Nashville",
-   "country": "United States",
-   "price": 228,
-   "start_date": "2026-12-24",
-   "end_date": "2026-12-30",
-   "stops": 1,
-   "flight_duration": 223,
-   "airline": "Southern Airways Express and Southwest",
-   "airport": "BNA",
-   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYmdqtS9aVjruOTl7F-iplOC2NZJpJRsa-Fpcx_Csa_r4_Di3IUUgcK54uCn8Dl8Rdk9CNiQgkw1IllIx8p4Q6NXQXifrZk2lH8iTItQ",
-   "interests": [
-    "beaches",
-    "history",
-    "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
    "id": "/m/0100mt",
    "name": "El Paso",
    "country": "United States",
-   "price": 239,
+   "price": 233,
    "start_date": "2027-02-07",
    "end_date": "2027-02-16",
    "stops": 1,
@@ -278,10 +376,47 @@
    "planned": false
   },
   {
+   "id": "/m/0rhft",
+   "name": "Panama City",
+   "country": "United States",
+   "price": 252,
+   "start_date": "2027-02-22",
+   "end_date": "2027-03-02",
+   "stops": 1,
+   "flight_duration": 205,
+   "airline": "Delta",
+   "airport": "ECP",
+   "thumbnail": "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcR9qmJmdrnWeR3ZGDOSqve9REKIEdo-PLvgZcOGgA9Nl2S1FrSoTB059sTYmxp3qhHhAN4sRaym7f1sQH8bejNQZJNetG9UnXgmdV50XZ8",
+   "interests": [
+    "outdoors"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/068p2",
+   "name": "Pittsburgh",
+   "country": "United States",
+   "price": 257,
+   "start_date": "2027-02-11",
+   "end_date": "2027-02-17",
+   "stops": 1,
+   "flight_duration": 100,
+   "airline": "Frontier and Southwest",
+   "airport": "PIT",
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7FzfDWvHEzYO5jDepcC48LM2Mu_9EFkRQYPbCA1UjHJIdvh51KElSTx5UD7F7m71NA6YYdjcgkXgNg5i9AYeOoSTVdFQ0exvTB_s6Ag",
+   "interests": [
+    "beaches",
+    "history",
+    "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
    "id": "/m/0d35y",
    "name": "Phoenix",
    "country": "United States",
-   "price": 240,
+   "price": 258,
    "start_date": "2027-01-04",
    "end_date": "2027-01-13",
    "stops": 1,
@@ -297,50 +432,10 @@
    "planned": false
   },
   {
-   "id": "/m/03l2n",
-   "name": "Houston",
-   "country": "United States",
-   "price": 247,
-   "start_date": "2026-12-31",
-   "end_date": "2027-01-06",
-   "stops": 0,
-   "flight_duration": 125,
-   "airline": "Southwest",
-   "airport": "HOU",
-   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSLSVtDuQcEdJJS8RjGeZ5FuHs5RjCwjfwibZIvdVAvcV1TKpYtARXx7kWVQoPKbpKoEqcNtBRZsQ98h3-PnOGuNsC2fni2txiMCMVrtQ",
-   "interests": [
-    "beaches",
-    "history",
-    "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/0vzm",
-   "name": "Austin",
-   "country": "United States",
-   "price": 248,
-   "start_date": "2027-01-01",
-   "end_date": "2027-01-07",
-   "stops": 1,
-   "flight_duration": 130,
-   "airline": "Frontier and Southwest",
-   "airport": "AUS",
-   "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQzygn7hi_n902Emd0nYwScfyBxJanvyQKi2mxcoNgMS1BsOwBhKzucEGHtmGxgveqcvsadXDC0xRr4G-nyuBML3jn9kyI6HmFuP6TD2Q",
-   "interests": [
-    "beaches",
-    "history",
-    "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
    "id": "/m/0rh6k",
    "name": "Washington, D.C.",
    "country": "United States",
-   "price": 249,
+   "price": 259,
    "start_date": "2027-02-11",
    "end_date": "2027-02-17",
    "stops": 1,
@@ -357,10 +452,49 @@
    "planned": false
   },
   {
+   "id": "/m/0f2v0",
+   "name": "Miami",
+   "country": "United States",
+   "price": 259,
+   "start_date": "2027-02-15",
+   "end_date": "2027-02-23",
+   "stops": 1,
+   "flight_duration": 155,
+   "airline": "Frontier and Southwest",
+   "airport": "FLL",
+   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRhlHkMsMziRb7h4PsDzIzUkoDmYShx02v4iBLFDtotsN9Ax1mGEk9Vs97xFoAnGmkK_NRKJtJVBu45TUJ_LBwFPOWqAgpbzSPadIoSpw",
+   "interests": [
+    "beaches",
+    "history",
+    "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/0rj0z",
+   "name": "Fort Lauderdale",
+   "country": "United States",
+   "price": 259,
+   "start_date": "2027-02-15",
+   "end_date": "2027-02-23",
+   "stops": 1,
+   "flight_duration": 155,
+   "airline": "Frontier and Southwest",
+   "airport": "FLL",
+   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQGUA9rFhtXj4X_bvaO_xWVrp6z-SwvEZLEtvwgYFJWyM7hAVl-2XcIvIQKijTZgfssNT5OkFP7iAye7vkmkP-QL671RNajzTMX4C6hKg",
+   "interests": [
+    "beaches",
+    "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
    "id": "/m/094jv",
    "name": "Baltimore",
    "country": "United States",
-   "price": 249,
+   "price": 259,
    "start_date": "2027-02-11",
    "end_date": "2027-02-17",
    "stops": 1,
@@ -375,60 +509,21 @@
    "planned": false
   },
   {
-   "id": "/m/01snm",
-   "name": "Cincinnati",
+   "id": "/m/0f2tj",
+   "name": "New Orleans",
    "country": "United States",
-   "price": 250,
-   "start_date": "2027-02-08",
-   "end_date": "2027-02-16",
+   "price": 260,
+   "start_date": "2027-03-01",
+   "end_date": "2027-03-09",
    "stops": 1,
-   "flight_duration": 250,
-   "airline": "American and Frontier",
-   "airport": "CVG",
-   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSnBj2VBZ4SZgVp72x15AkATa-68NvKCFO-RNaMSYbEe_q0hvBSugtEzEmSrAPEycgkMDcy2nfhcCA1oShU0ARSSHEqynWVmWXhg7lBQg",
+   "flight_duration": 1425,
+   "airline": "Frontier",
+   "airport": "MSY",
+   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRKcy-JaJJGCVBb1Pkn7ORTrgBF93OIwDFCc3JU32Ka5bfQK0h-llHXP5vIKLXqHXYUya-E6Bw_m-JWEePfd2zQ8SMJhLYy-nyW5g6LzQ",
    "interests": [
     "beaches",
     "history",
     "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/068p2",
-   "name": "Pittsburgh",
-   "country": "United States",
-   "price": 252,
-   "start_date": "2026-12-31",
-   "end_date": "2027-01-09",
-   "stops": 1,
-   "flight_duration": 90,
-   "airline": "Frontier and Southwest",
-   "airport": "PIT",
-   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7FzfDWvHEzYO5jDepcC48LM2Mu_9EFkRQYPbCA1UjHJIdvh51KElSTx5UD7F7m71NA6YYdjcgkXgNg5i9AYeOoSTVdFQ0exvTB_s6Ag",
-   "interests": [
-    "beaches",
-    "history",
-    "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/0gkgp",
-   "name": "Charleston",
-   "country": "United States",
-   "price": 264,
-   "start_date": "2027-02-08",
-   "end_date": "2027-02-16",
-   "stops": 1,
-   "flight_duration": 190,
-   "airline": "Southwest",
-   "airport": "CHS",
-   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcT4s_H-QqeKok5hV6x-tqeaEaLYiztFQXNrD2hNAylocLI0sqj55HcKwfc1EACnuEbG0Qm_vyAtu4eyl--uojll1kBR-4pOD6H9gevaYw",
-   "interests": [
-    "beaches",
-    "history",
     "popular"
    ],
    "planned": false
@@ -437,9 +532,9 @@
    "id": "/m/0dclg",
    "name": "Philadelphia",
    "country": "United States",
-   "price": 285,
-   "start_date": "2027-01-01",
-   "end_date": "2027-01-09",
+   "price": 264,
+   "start_date": "2027-02-11",
+   "end_date": "2027-02-17",
    "stops": 1,
    "flight_duration": 130,
    "airline": "Frontier and Southwest",
@@ -453,76 +548,20 @@
    "planned": false
   },
   {
-   "id": "/m/0fsb8",
-   "name": "Charlotte",
+   "id": "/m/0gkgp",
+   "name": "Charleston",
    "country": "United States",
-   "price": 287,
-   "start_date": "2027-02-07",
-   "end_date": "2027-02-14",
-   "stops": 0,
-   "flight_duration": 105,
-   "airline": "Southwest",
-   "airport": "CLT",
-   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7uDJdq03ZB7OtJ9JhbJzbc8esGHVUGnnfdjGeAHU8kcZiv3OaU8FKzOiGxv4UR7IZYCWVkuf5IDM_ngbXJKQ_3R-e8Bfkj8fsh4ge-A",
-   "interests": [
-    "beaches",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/02_286",
-   "name": "New York",
-   "country": "United States",
-   "price": 288,
-   "start_date": "2027-02-08",
-   "end_date": "2027-02-17",
+   "price": 264,
+   "start_date": "2027-01-07",
+   "end_date": "2027-01-13",
    "stops": 1,
-   "flight_duration": 144,
-   "airline": "Frontier and United",
-   "airport": "EWR",
-   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTSy0LlOnvIOKZvVBa0YMy-1LPf54ANwcklVvu2RrMCQaCFtmMJmktOtpCLF8ax9ZPKSjInoe3DlCOfBKpmC53nnRpMtZ5qDHyCZJzRPg",
+   "flight_duration": 226,
+   "airline": "American",
+   "airport": "CHS",
+   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcT4s_H-QqeKok5hV6x-tqeaEaLYiztFQXNrD2hNAylocLI0sqj55HcKwfc1EACnuEbG0Qm_vyAtu4eyl--uojll1kBR-4pOD6H9gevaYw",
    "interests": [
     "beaches",
     "history",
-    "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/0rhft",
-   "name": "Panama City",
-   "country": "United States",
-   "price": 292,
-   "start_date": "2026-12-31",
-   "end_date": "2027-01-08",
-   "stops": 1,
-   "flight_duration": 206,
-   "airline": "Delta",
-   "airport": "ECP",
-   "thumbnail": "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcR9qmJmdrnWeR3ZGDOSqve9REKIEdo-PLvgZcOGgA9Nl2S1FrSoTB059sTYmxp3qhHhAN4sRaym7f1sQH8bejNQZJNetG9UnXgmdV50XZ8",
-   "interests": [
-    "outdoors"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/01cx_",
-   "name": "Boston",
-   "country": "United States",
-   "price": 300,
-   "start_date": "2027-02-27",
-   "end_date": "2027-03-06",
-   "stops": 1,
-   "flight_duration": 150,
-   "airline": "Frontier and Southwest",
-   "airport": "BOS",
-   "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcR0Ijatew2hxV7jkGPAsiRB3H6Re26hsTSKIbl1Vlr-M6UhlpRY7lT9qi_6dpEY7pVOrIAsm2jRfiXY6iHIkMUjjxmZdGPGR1plRHOtzA",
-   "interests": [
-    "beaches",
-    "history",
-    "outdoors",
     "popular"
    ],
    "planned": false
@@ -531,12 +570,12 @@
    "id": "/m/0n1rj",
    "name": "Tampa",
    "country": "United States",
-   "price": 303,
-   "start_date": "2026-12-31",
-   "end_date": "2027-01-07",
-   "stops": 0,
-   "flight_duration": 135,
-   "airline": "Southwest",
+   "price": 269,
+   "start_date": "2027-01-07",
+   "end_date": "2027-01-14",
+   "stops": 1,
+   "flight_duration": 140,
+   "airline": "Frontier and Southwest",
    "airport": "TPA",
    "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQOnQ4SLeJ6rvncy6TM9KXTzObp3W6fobZgCHZCiXr6jqGl9FLcAUmqyvJjf6M3tAyq96hwIaSXec0UlqRbr3w339cc0anHQkA_UQ8MMA",
    "interests": [
@@ -547,17 +586,17 @@
    "planned": false
   },
   {
-   "id": "/m/0c_m3",
-   "name": "Memphis",
+   "id": "/m/01snm",
+   "name": "Cincinnati",
    "country": "United States",
-   "price": 313,
+   "price": 275,
    "start_date": "2027-02-08",
    "end_date": "2027-02-16",
    "stops": 1,
-   "flight_duration": 969,
-   "airline": "United",
-   "airport": "MEM",
-   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCrSOvrTqF-B0PIexLF_OrJZ2GDz8Glr7Pn9n5-n6GjuiAItJyhVHlSOsVstigIVGttNGp1c0L2IEHB9OBGdndEL9sWZMPB6XyeF7TBA",
+   "flight_duration": 200,
+   "airline": "Frontier and Southwest",
+   "airport": "CVG",
+   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSnBj2VBZ4SZgVp72x15AkATa-68NvKCFO-RNaMSYbEe_q0hvBSugtEzEmSrAPEycgkMDcy2nfhcCA1oShU0ARSSHEqynWVmWXhg7lBQg",
    "interests": [
     "beaches",
     "history",
@@ -567,18 +606,56 @@
    "planned": false
   },
   {
-   "id": "/m/013n60",
-   "name": "Amarillo",
+   "id": "/m/0rrwt",
+   "name": "Sarasota",
    "country": "United States",
-   "price": 321,
+   "price": 279,
    "start_date": "2027-01-07",
    "end_date": "2027-01-13",
-   "stops": 1,
-   "flight_duration": 355,
-   "airline": "American",
-   "airport": "AMA",
-   "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQ3n_b-_x7O-K3SY4WoJIuvx8UZszd94_itwLy-zdNaG5iYSXw4FbDEMjRJx6NqTggYpkXVNPJTtxRdx0-CydaijJKLin6L9ZF6AbIV3g",
+   "stops": 0,
+   "flight_duration": 140,
+   "airline": "Southwest",
+   "airport": "SRQ",
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQ2J2vYMViCWRJkkTTJ4fywD6T-dcVbH9FFFGniRs0bTx-Kwc-KitJe4jCiFtTa1ZXshh3cuIkXV_HZlUIWEVpwmieug36qBUGrmzj7Pg",
    "interests": [
+    "beaches",
+    "outdoors"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/0rp8x",
+   "name": "Destin",
+   "country": "United States",
+   "price": 297,
+   "start_date": "2027-02-20",
+   "end_date": "2027-03-01",
+   "stops": 1,
+   "flight_duration": 200,
+   "airline": "Southwest",
+   "airport": "VPS",
+   "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcS8ud8QunDkeAboOWQAb8T697nEN7opYlt4q78bfnooF9vvTYzzuhGh-FSxC0uNQNArgzehgG_5DxeqGv_TJpbtwGAHxcmLy-dKVTbPqg",
+   "interests": [
+    "beaches",
+    "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/02_286",
+   "name": "New York",
+   "country": "United States",
+   "price": 300,
+   "start_date": "2027-01-16",
+   "end_date": "2027-01-23",
+   "stops": 1,
+   "flight_duration": 143,
+   "airline": "Delta and Frontier",
+   "airport": "LGA",
+   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTSy0LlOnvIOKZvVBa0YMy-1LPf54ANwcklVvu2RrMCQaCFtmMJmktOtpCLF8ax9ZPKSjInoe3DlCOfBKpmC53nnRpMtZ5qDHyCZJzRPg",
+   "interests": [
+    "beaches",
     "history",
     "outdoors",
     "popular"
@@ -586,29 +663,12 @@
    "planned": false
   },
   {
-   "id": "/m/01zw1_f",
-   "name": "Vail",
-   "country": "United States",
-   "price": 321,
-   "start_date": "2027-01-03",
-   "end_date": "2027-01-12",
-   "stops": 1,
-   "flight_duration": 384,
-   "airline": "American",
-   "airport": "EGE",
-   "thumbnail": "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQNMgM952V_Qw_As0em2VwyMFjFTB2sRmWg7DuONBvVH6RnArhyH6jlZgNiGR3IcNGazTWCpDMT7A21CIECFP05tZTD30bUPBWMB1aCdw",
-   "interests": [
-    "outdoors"
-   ],
-   "planned": false
-  },
-  {
    "id": "/m/02dtg",
    "name": "Detroit",
    "country": "United States",
-   "price": 326,
-   "start_date": "2026-12-26",
-   "end_date": "2027-01-01",
+   "price": 306,
+   "start_date": "2027-01-17",
+   "end_date": "2027-01-26",
    "stops": 1,
    "flight_duration": 90,
    "airline": "Frontier and Southwest",
@@ -623,32 +683,14 @@
    "planned": false
   },
   {
-   "id": "/m/0ydpd",
-   "name": "Asheville",
-   "country": "United States",
-   "price": 329,
-   "start_date": "2027-01-09",
-   "end_date": "2027-01-16",
-   "stops": 1,
-   "flight_duration": 255,
-   "airline": "American",
-   "airport": "AVL",
-   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcQ7ZgSGr640hyrtlnlpztG-GnlAeHnhWeVnAyRpkVzYiOuBdv41Y7hK8uTf99U8Ge79Lg_j5ijt42scpiayOWswHMnInYwnGz5rhwnA",
-   "interests": [
-    "history",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
    "id": "/m/0dyl9",
    "name": "Milwaukee",
    "country": "United States",
-   "price": 329,
-   "start_date": "2026-12-26",
-   "end_date": "2027-01-04",
+   "price": 316,
+   "start_date": "2027-02-11",
+   "end_date": "2027-02-18",
    "stops": 1,
-   "flight_duration": 75,
+   "flight_duration": 80,
    "airline": "Frontier and Southwest",
    "airport": "MKE",
    "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwRKPuJ3bdjzpnU_on69_cpREz-RSY4zFhcL0Zh3vedttjU6WRqaDq9pnJlyZ3tYg4zOB_ZwwdpaXk9y4h4-hNgEybDgl1PP5Ud1B9Gw",
@@ -661,17 +703,54 @@
    "planned": false
   },
   {
-   "id": "/m/0f2rq",
-   "name": "Dallas",
+   "id": "/m/0f2w0",
+   "name": "San Antonio",
    "country": "United States",
-   "price": 330,
-   "start_date": "2026-12-27",
-   "end_date": "2027-01-05",
+   "price": 317,
+   "start_date": "2027-01-01",
+   "end_date": "2027-01-07",
    "stops": 1,
-   "flight_duration": 123,
-   "airline": "American and Frontier",
-   "airport": "DFW",
-   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbHmpLzR2Njm15dx_j_L2njPjHSZULRbl9LdB_Qb_PGQrfiGVRO1sDN3t7J6Aa3QfouUysAO42bmCdvJUpOfb4exFPDt1qQqzuA6EQKA",
+   "flight_duration": 135,
+   "airline": "Frontier and Southwest",
+   "airport": "SAT",
+   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTEIUBJuIa1h9KQZlupmYHjs3ViSKJXgwqJbgVbY8qU5Rxt2_HKYcscF3Up5govUW7oC6Y-7L4jTLEufYu12RcsM5ysiQq0ZkGvuvmi0w",
+   "interests": [
+    "beaches",
+    "history",
+    "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/01zw1_f",
+   "name": "Vail",
+   "country": "United States",
+   "price": 321,
+   "start_date": "2027-01-11",
+   "end_date": "2027-01-20",
+   "stops": 1,
+   "flight_duration": 285,
+   "airline": "United",
+   "airport": "EGE",
+   "thumbnail": "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQNMgM952V_Qw_As0em2VwyMFjFTB2sRmWg7DuONBvVH6RnArhyH6jlZgNiGR3IcNGazTWCpDMT7A21CIECFP05tZTD30bUPBWMB1aCdw",
+   "interests": [
+    "outdoors"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/01cx_",
+   "name": "Boston",
+   "country": "United States",
+   "price": 323,
+   "start_date": "2027-01-25",
+   "end_date": "2027-01-31",
+   "stops": 1,
+   "flight_duration": 155,
+   "airline": "Frontier and Southwest",
+   "airport": "BOS",
+   "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcR0Ijatew2hxV7jkGPAsiRB3H6Re26hsTSKIbl1Vlr-M6UhlpRY7lT9qi_6dpEY7pVOrIAsm2jRfiXY6iHIkMUjjxmZdGPGR1plRHOtzA",
    "interests": [
     "beaches",
     "history",
@@ -684,15 +763,73 @@
    "id": "/m/0chrx",
    "name": "Omaha",
    "country": "United States",
-   "price": 331,
-   "start_date": "2027-01-07",
-   "end_date": "2027-01-15",
+   "price": 328,
+   "start_date": "2027-01-28",
+   "end_date": "2027-02-05",
    "stops": 1,
    "flight_duration": 80,
    "airline": "Frontier and Southwest",
    "airport": "OMA",
    "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRZBLW6KVlk3heih5e1HN1Na0A1DFXw08CvnrDFCRjFfWmmpEP66Yv8mXb1DR0fYSzQIhIrNgOemZIUXGocPXTis68o0qKAG6phbLt31Q",
    "interests": [
+    "history",
+    "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/0ydpd",
+   "name": "Asheville",
+   "country": "United States",
+   "price": 329,
+   "start_date": "2027-01-09",
+   "end_date": "2027-01-16",
+   "stops": 1,
+   "flight_duration": 207,
+   "airline": "American",
+   "airport": "AVL",
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcQ7ZgSGr640hyrtlnlpztG-GnlAeHnhWeVnAyRpkVzYiOuBdv41Y7hK8uTf99U8Ge79Lg_j5ijt42scpiayOWswHMnInYwnGz5rhwnA",
+   "interests": [
+    "history",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/0f2rq",
+   "name": "Dallas",
+   "country": "United States",
+   "price": 335,
+   "start_date": "2027-03-07",
+   "end_date": "2027-03-13",
+   "stops": 1,
+   "flight_duration": 395,
+   "airline": "Frontier",
+   "airport": "DFW",
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbHmpLzR2Njm15dx_j_L2njPjHSZULRbl9LdB_Qb_PGQrfiGVRO1sDN3t7J6Aa3QfouUysAO42bmCdvJUpOfb4exFPDt1qQqzuA6EQKA",
+   "interests": [
+    "beaches",
+    "history",
+    "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/0c_m3",
+   "name": "Memphis",
+   "country": "United States",
+   "price": 335,
+   "start_date": "2027-02-14",
+   "end_date": "2027-02-23",
+   "stops": 1,
+   "flight_duration": 185,
+   "airline": "Frontier and Southwest",
+   "airport": "MEM",
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCrSOvrTqF-B0PIexLF_OrJZ2GDz8Glr7Pn9n5-n6GjuiAItJyhVHlSOsVstigIVGttNGp1c0L2IEHB9OBGdndEL9sWZMPB6XyeF7TBA",
+   "interests": [
+    "beaches",
     "history",
     "outdoors",
     "popular"
@@ -717,78 +854,21 @@
    "planned": false
   },
   {
-   "id": "/m/0r3tq",
-   "name": "Palm Springs",
-   "country": "United States",
-   "price": 336,
-   "start_date": "2027-01-07",
-   "end_date": "2027-01-13",
-   "stops": 2,
-   "flight_duration": 609,
-   "airline": "American",
-   "airport": "PSP",
-   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSZLfw77kgP57dLOlr76GJKYRmeIF5hTxOmAmw9ov85f6blQYZjITWwclDPFIgetF8ddW9I1WG8xGEwuFHNmid0Gty7veh90LJoT6EeEg",
-   "interests": [
-    "history",
-    "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/02frhbc",
-   "name": "Portland",
-   "country": "United States",
-   "price": 337,
-   "start_date": "2027-02-18",
-   "end_date": "2027-02-24",
-   "stops": 1,
-   "flight_duration": 1805,
-   "airline": "Alaska and Frontier",
-   "airport": "PDX",
-   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQ9DFzK-XeKaBSFxXbFROGXsZk7YZGHoTAQxZ43-PVeL_gYPJj025sdmGi6uV1CeeQy8Q9I1QkSIwIqPOH6T2bj5oZEpHLGhRS8fYqWGw",
-   "interests": [
-    "beaches",
-    "history",
-    "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/0fpzwf",
-   "name": "Minneapolis",
+   "id": "/m/013n60",
+   "name": "Amarillo",
    "country": "United States",
    "price": 344,
-   "start_date": "2026-12-24",
-   "end_date": "2026-12-30",
-   "stops": 0,
-   "flight_duration": 95,
-   "airline": "Southwest",
-   "airport": "MSP",
-   "thumbnail": "https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQgKPq5OvfOuwk9RCvQq9ApeB5ikeTqAfHJwdBr63N_77oAfP_CLM8Fvdjne3g6QILIAwoCdhHMvaLKdQyXnisztEeqfvzQ2dCckqSOCA",
-   "interests": [
-    "beaches",
-    "history",
-    "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/0fr0t",
-   "name": "Tucson",
-   "country": "United States",
-   "price": 345,
    "start_date": "2027-01-07",
    "end_date": "2027-01-13",
    "stops": 1,
-   "flight_duration": 317,
-   "airline": "American",
-   "airport": "TUS",
-   "thumbnail": "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRuN6YZ7R0zFycfcIN8azwvjDZ_5ETtrytXNEqktAc2RgewreCn2TG0SEWRCwEJyZ7o4Z2dtxz1zaY50fymycwS6ybA9HiUNOxN4WFC5A",
+   "flight_duration": 235,
+   "airline": "Southwest",
+   "airport": "AMA",
+   "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQ3n_b-_x7O-K3SY4WoJIuvx8UZszd94_itwLy-zdNaG5iYSXw4FbDEMjRJx6NqTggYpkXVNPJTtxRdx0-CydaijJKLin6L9ZF6AbIV3g",
    "interests": [
-    "outdoors"
+    "history",
+    "outdoors",
+    "popular"
    ],
    "planned": false
   },
@@ -810,12 +890,70 @@
    "planned": false
   },
   {
+   "id": "/m/0_rwf",
+   "name": "Rapid City",
+   "country": "United States",
+   "price": 353,
+   "start_date": "2027-01-10",
+   "end_date": "2027-01-19",
+   "stops": 2,
+   "flight_duration": 337,
+   "airline": "American",
+   "airport": "RAP",
+   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQ-mnWAuCX1TzDRxuAXp0pR_hJTcJUlkVcGJAVVArW_QoEpdVWrpNrhzw-2OQkK8LgrKbdSXSThiSIqqL4BLBakxB5-v_qCCB5MSjhe_Q",
+   "interests": [
+    "history",
+    "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/02frhbc",
+   "name": "Portland",
+   "country": "United States",
+   "price": 355,
+   "start_date": "2027-01-14",
+   "end_date": "2027-01-21",
+   "stops": 1,
+   "flight_duration": 802,
+   "airline": "Frontier",
+   "airport": "PDX",
+   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQ9DFzK-XeKaBSFxXbFROGXsZk7YZGHoTAQxZ43-PVeL_gYPJj025sdmGi6uV1CeeQy8Q9I1QkSIwIqPOH6T2bj5oZEpHLGhRS8fYqWGw",
+   "interests": [
+    "beaches",
+    "history",
+    "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/0rp46",
+   "name": "Key West",
+   "country": "United States",
+   "price": 355,
+   "start_date": "2027-02-20",
+   "end_date": "2027-02-27",
+   "stops": 1,
+   "flight_duration": 399,
+   "airline": "American",
+   "airport": "EYW",
+   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRoYB2Afxu8S4OgK498fWik9FjhEeP91eN3JUni8rtygCFIm247nE2Ii_0MsUkJU_397-79jgxCsSdH97jKmUJ4r02PmIS8iNx3t1zR6Q",
+   "interests": [
+    "beaches",
+    "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
    "id": "/m/0f25y",
    "name": "Santa Fe",
    "country": "United States",
    "price": 357,
-   "start_date": "2026-12-25",
-   "end_date": "2026-12-31",
+   "start_date": "2026-12-31",
+   "end_date": "2027-01-06",
    "stops": 1,
    "flight_duration": 490,
    "airline": "United",
@@ -828,80 +966,20 @@
    "planned": false
   },
   {
-   "id": "/m/0f2v0",
-   "name": "Miami",
-   "country": "United States",
-   "price": 358,
-   "start_date": "2026-12-24",
-   "end_date": "2026-12-30",
-   "stops": 1,
-   "flight_duration": 350,
-   "airline": "Delta",
-   "airport": "FLL",
-   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRhlHkMsMziRb7h4PsDzIzUkoDmYShx02v4iBLFDtotsN9Ax1mGEk9Vs97xFoAnGmkK_NRKJtJVBu45TUJ_LBwFPOWqAgpbzSPadIoSpw",
-   "interests": [
-    "beaches",
-    "history",
-    "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/0rj0z",
-   "name": "Fort Lauderdale",
-   "country": "United States",
-   "price": 358,
-   "start_date": "2026-12-24",
-   "end_date": "2026-12-30",
-   "stops": 1,
-   "flight_duration": 350,
-   "airline": "Delta",
-   "airport": "FLL",
-   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQGUA9rFhtXj4X_bvaO_xWVrp6z-SwvEZLEtvwgYFJWyM7hAVl-2XcIvIQKijTZgfssNT5OkFP7iAye7vkmkP-QL671RNajzTMX4C6hKg",
-   "interests": [
-    "beaches",
-    "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/0rp46",
-   "name": "Key West",
-   "country": "United States",
-   "price": 359,
-   "start_date": "2027-02-06",
-   "end_date": "2027-02-13",
-   "stops": 1,
-   "flight_duration": 371,
-   "airline": "American",
-   "airport": "EYW",
-   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRoYB2Afxu8S4OgK498fWik9FjhEeP91eN3JUni8rtygCFIm247nE2Ii_0MsUkJU_397-79jgxCsSdH97jKmUJ4r02PmIS8iNx3t1zR6Q",
-   "interests": [
-    "beaches",
-    "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/01_d4",
-   "name": "Chicago",
+   "id": "/m/0_kr4",
+   "name": "Hilton Head Island",
    "country": "United States",
    "price": 361,
-   "start_date": "2026-12-24",
-   "end_date": "2026-12-30",
-   "stops": 0,
-   "flight_duration": 65,
-   "airline": "Southwest",
-   "airport": "MDW",
-   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSJMxpnOjhPrxERWX-ArNulerDUMCP8pP6LE52vhHPK3QhmiftGGZsUyHM7HQ_Z8Ja1ZkAWje5IDSzlz3rianoBqOBuatJwnj4pUyEZlA",
+   "start_date": "2027-01-09",
+   "end_date": "2027-01-16",
+   "stops": 1,
+   "flight_duration": 311,
+   "airline": "American",
+   "airport": "HHH",
+   "thumbnail": "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRDx6DlPkBqAhkANX0DUBAATJZQOqiHc_59701sTX5zDNMrgMI_WxLNq1y9cg4JoZx10pZLE4klvkUHNjFPwcWli9bMQTPiziviXp4q9ps",
    "interests": [
     "beaches",
-    "history",
-    "outdoors",
-    "popular"
+    "outdoors"
    ],
    "planned": false
   },
@@ -910,16 +988,35 @@
    "name": "Ocean City",
    "country": "United States",
    "price": 366,
-   "start_date": "2027-01-04",
-   "end_date": "2027-01-10",
+   "start_date": "2027-01-07",
+   "end_date": "2027-01-13",
    "stops": 1,
-   "flight_duration": 252,
+   "flight_duration": 242,
    "airline": "American",
    "airport": "SBY",
-   "thumbnail": "https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcT7oXGYM0wuhKOgzs7Vu42ltwjHa9pZsl0VkLWWQ3Drxbbxia3J8clVCQzA68OKcS6U2d39Yef3KqC1kL6vupdlmc4XXYeeOTzA42kC7w",
+   "thumbnail": "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQUupAaVyA6lTrNg8-BorZ4_RwAe0TBMNNVfGOAeHrgL_sBV7FhM9hLi6E7Kuzzx0EyyNRn6aCsDgIP0W5sBBxuMp2W4lYtDuv6vUaNhw",
    "interests": [
     "beaches",
     "outdoors"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/0h1k6",
+   "name": "Duluth",
+   "country": "United States",
+   "price": 367,
+   "start_date": "2027-01-03",
+   "end_date": "2027-01-12",
+   "stops": 1,
+   "flight_duration": 270,
+   "airline": "United",
+   "airport": "DLH",
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtnfwwFFc2Q_CXFkZaZNzXA7sADcivoZj64kLPRsUPJezb5py3GBPa8HTSz6_j7Kug6cdQjQyb_-h4lV34RbhVxpOZzvdZHa6YQqf-uQ",
+   "interests": [
+    "beaches",
+    "outdoors",
+    "popular"
    ],
    "planned": false
   },
@@ -944,12 +1041,12 @@
    "id": "/m/0fvyz",
    "name": "Bismarck",
    "country": "United States",
-   "price": 374,
-   "start_date": "2027-02-19",
-   "end_date": "2027-02-28",
+   "price": 379,
+   "start_date": "2026-12-31",
+   "end_date": "2027-01-06",
    "stops": 1,
-   "flight_duration": 361,
-   "airline": "United",
+   "flight_duration": 248,
+   "airline": "Delta",
    "airport": "BIS",
    "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcToLasH_RMNtVAKpWfTtkewZujByF3em8ASxvVAmBwcQzKD9kQTv6W4tdGVKVASMl6iiVeXONVc3MsRlC22vF6wvQ6WmFMd9ruOQj-xOg",
    "interests": [
@@ -959,59 +1056,20 @@
    "planned": false
   },
   {
-   "id": "/m/0_rwf",
-   "name": "Rapid City",
+   "id": "/m/0_m3k",
+   "name": "Myrtle Beach",
    "country": "United States",
    "price": 384,
-   "start_date": "2026-12-25",
-   "end_date": "2027-01-03",
-   "stops": 1,
-   "flight_duration": 349,
-   "airline": "Delta",
-   "airport": "RAP",
-   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQ-mnWAuCX1TzDRxuAXp0pR_hJTcJUlkVcGJAVVArW_QoEpdVWrpNrhzw-2OQkK8LgrKbdSXSThiSIqqL4BLBakxB5-v_qCCB5MSjhe_Q",
-   "interests": [
-    "history",
-    "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/0f2w0",
-   "name": "San Antonio",
-   "country": "United States",
-   "price": 385,
-   "start_date": "2027-03-06",
-   "end_date": "2027-03-13",
-   "stops": 1,
-   "flight_duration": 243,
-   "airline": "American",
-   "airport": "SAT",
-   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTEIUBJuIa1h9KQZlupmYHjs3ViSKJXgwqJbgVbY8qU5Rxt2_HKYcscF3Up5govUW7oC6Y-7L4jTLEufYu12RcsM5ysiQq0ZkGvuvmi0w",
-   "interests": [
-    "beaches",
-    "history",
-    "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/0x1y7",
-   "name": "Bozeman",
-   "country": "United States",
-   "price": 387,
    "start_date": "2027-01-07",
    "end_date": "2027-01-13",
    "stops": 1,
-   "flight_duration": 320,
-   "airline": "Alaska and Southwest",
-   "airport": "BZN",
-   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuAMfjkrYMNCLnUYNB7MD-cwyfYNu9qOJzkn0wPQ4Sk5Z_cDMcsvi6StRZIADVoK29ZFPlVKeRpm0OoRlsz9NJD85WRGcsWP4GX5b0Sg",
+   "flight_duration": 217,
+   "airline": "American",
+   "airport": "MYR",
+   "thumbnail": "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcShoQ76A1Y-2_fxhW1viapykTbGfq_Jx9KG-flbM9G7VeH-tzlTd-Qhm-qi_INt5CYRm07tL5TKeq3lPZCah9I0LCBdCQSkGcTEV1MG84g",
    "interests": [
-    "outdoors",
-    "popular"
+    "beaches",
+    "outdoors"
    ],
    "planned": false
   },
@@ -1034,12 +1092,47 @@
    "planned": true
   },
   {
+   "id": "/m/0lhn5",
+   "name": "Savannah",
+   "country": "United States",
+   "price": 388,
+   "start_date": "2027-02-14",
+   "end_date": "2027-02-23",
+   "stops": 1,
+   "flight_duration": 209,
+   "airline": "Delta",
+   "airport": "SAV",
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5ZdAU76v-frdvr-isrCstY-8DpZqEP3Bt_84GHkeWxizmtspFV3Z0vJncwATMOyjY9g1i6ZpunrWYqkRbNSk6ATf30XFmFALIrm_4Sg",
+   "interests": [
+    "history",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/0fr0t",
+   "name": "Tucson",
+   "country": "United States",
+   "price": 390,
+   "start_date": "2027-01-07",
+   "end_date": "2027-01-13",
+   "stops": 1,
+   "flight_duration": 310,
+   "airline": "Southwest",
+   "airport": "TUS",
+   "thumbnail": "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRuN6YZ7R0zFycfcIN8azwvjDZ_5ETtrytXNEqktAc2RgewreCn2TG0SEWRCwEJyZ7o4Z2dtxz1zaY50fymycwS6ybA9HiUNOxN4WFC5A",
+   "interests": [
+    "outdoors"
+   ],
+   "planned": false
+  },
+  {
    "id": "/m/0rk71",
    "name": "Naples",
    "country": "United States",
    "price": 392,
-   "start_date": "2027-02-01",
-   "end_date": "2027-02-07",
+   "start_date": "2027-01-07",
+   "end_date": "2027-01-13",
    "stops": 1,
    "flight_duration": 316,
    "airline": "American",
@@ -1048,44 +1141,6 @@
    "interests": [
     "beaches",
     "outdoors"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/0r62v",
-   "name": "Santa Barbara",
-   "country": "United States",
-   "price": 394,
-   "start_date": "2027-01-07",
-   "end_date": "2027-01-13",
-   "stops": 1,
-   "flight_duration": 361,
-   "airline": "American",
-   "airport": "SBA",
-   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQDVUmAzCFNn5ffTIXtxBs6cMqiJ3HpOIpP7KtHIqOVvoxM93d4DRFfqNU27M0aMbAuimHcjkIp8l31qI-T_WRKaA",
-   "interests": [
-    "beaches",
-    "history",
-    "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/0lhn5",
-   "name": "Savannah",
-   "country": "United States",
-   "price": 395,
-   "start_date": "2027-01-09",
-   "end_date": "2027-01-16",
-   "stops": 1,
-   "flight_duration": 200,
-   "airline": "Southwest",
-   "airport": "SAV",
-   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5ZdAU76v-frdvr-isrCstY-8DpZqEP3Bt_84GHkeWxizmtspFV3Z0vJncwATMOyjY9g1i6ZpunrWYqkRbNSk6ATf30XFmFALIrm_4Sg",
-   "interests": [
-    "history",
-    "popular"
    ],
    "planned": false
   },
@@ -1109,43 +1164,6 @@
    "planned": true
   },
   {
-   "id": "/m/02j3w",
-   "name": "Des Moines",
-   "country": "United States",
-   "price": 399,
-   "start_date": "2027-05-30",
-   "end_date": "2027-06-08",
-   "stops": 1,
-   "flight_duration": 220,
-   "airline": "United",
-   "airport": "DSM",
-   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrFeQc68JjqSYJZkTYeSmo4g4Z_8rB2rWB469RbTBsCOlKUFUGAlmst15s98CI-gmc6LQLbv3pyv6luq9vJMFuMdWllvYeXlle6aNo-A",
-   "interests": [
-    "beaches",
-    "history",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/0_m3k",
-   "name": "Myrtle Beach",
-   "country": "United States",
-   "price": 399,
-   "start_date": "2027-01-09",
-   "end_date": "2027-01-16",
-   "stops": 1,
-   "flight_duration": 200,
-   "airline": "Southwest",
-   "airport": "MYR",
-   "thumbnail": "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcShoQ76A1Y-2_fxhW1viapykTbGfq_Jx9KG-flbM9G7VeH-tzlTd-Qhm-qi_INt5CYRm07tL5TKeq3lPZCah9I0LCBdCQSkGcTEV1MG84g",
-   "interests": [
-    "beaches",
-    "outdoors"
-   ],
-   "planned": false
-  },
-  {
    "id": "/m/01ktz1",
    "name": "Augusta",
    "country": "United States",
@@ -1163,20 +1181,39 @@
    "planned": false
   },
   {
-   "id": "/m/0_kr4",
-   "name": "Hilton Head Island",
+   "id": "/m/0r3tq",
+   "name": "Palm Springs",
    "country": "United States",
-   "price": 409,
-   "start_date": "2027-04-01",
-   "end_date": "2027-04-07",
+   "price": 404,
+   "start_date": "2027-01-07",
+   "end_date": "2027-01-13",
    "stops": 1,
-   "flight_duration": 355,
+   "flight_duration": 361,
    "airline": "United",
-   "airport": "HHH",
-   "thumbnail": "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRDx6DlPkBqAhkANX0DUBAATJZQOqiHc_59701sTX5zDNMrgMI_WxLNq1y9cg4JoZx10pZLE4klvkUHNjFPwcWli9bMQTPiziviXp4q9ps",
+   "airport": "PSP",
+   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSZLfw77kgP57dLOlr76GJKYRmeIF5hTxOmAmw9ov85f6blQYZjITWwclDPFIgetF8ddW9I1WG8xGEwuFHNmid0Gty7veh90LJoT6EeEg",
    "interests": [
-    "beaches",
-    "outdoors"
+    "history",
+    "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/0x1y7",
+   "name": "Bozeman",
+   "country": "United States",
+   "price": 404,
+   "start_date": "2027-01-07",
+   "end_date": "2027-01-13",
+   "stops": 1,
+   "flight_duration": 320,
+   "airline": "Southwest",
+   "airport": "BZN",
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuAMfjkrYMNCLnUYNB7MD-cwyfYNu9qOJzkn0wPQ4Sk5Z_cDMcsvi6StRZIADVoK29ZFPlVKeRpm0OoRlsz9NJD85WRGcsWP4GX5b0Sg",
+   "interests": [
+    "outdoors",
+    "popular"
    ],
    "planned": false
   },
@@ -1199,13 +1236,31 @@
    "planned": false
   },
   {
+   "id": "/m/0rsjf",
+   "name": "Daytona Beach",
+   "country": "United States",
+   "price": 412,
+   "start_date": "2027-01-07",
+   "end_date": "2027-01-13",
+   "stops": 1,
+   "flight_duration": 264,
+   "airline": "Delta",
+   "airport": "DAB",
+   "thumbnail": "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQtELvDIgo9HnfVU6tD4mNGJMbznlBgEZVNN4lYAu--2UaX-WYPBYQKIqXWlQMmuIDr4DuFb_2o-ON4v5aSmqhNuglpaJXeFisiRmSg9g",
+   "interests": [
+    "beaches",
+    "outdoors"
+   ],
+   "planned": false
+  },
+  {
    "id": "/m/0nbwf",
    "name": "Long Beach",
    "country": "United States",
-   "price": 414,
+   "price": 417,
    "start_date": "2027-01-07",
    "end_date": "2027-01-13",
-   "stops": 2,
+   "stops": 1,
    "flight_duration": 350,
    "airline": "Southwest",
    "airport": "LGB",
@@ -1217,19 +1272,20 @@
    "planned": false
   },
   {
-   "id": "/m/0h1k6",
-   "name": "Duluth",
+   "id": "/m/0r62v",
+   "name": "Santa Barbara",
    "country": "United States",
-   "price": 422,
-   "start_date": "2026-12-24",
-   "end_date": "2026-12-30",
+   "price": 420,
+   "start_date": "2027-01-07",
+   "end_date": "2027-01-13",
    "stops": 1,
-   "flight_duration": 270,
-   "airline": "United",
-   "airport": "DLH",
-   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtnfwwFFc2Q_CXFkZaZNzXA7sADcivoZj64kLPRsUPJezb5py3GBPa8HTSz6_j7Kug6cdQjQyb_-h4lV34RbhVxpOZzvdZHa6YQqf-uQ",
+   "flight_duration": 361,
+   "airline": "American",
+   "airport": "SBA",
+   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQDVUmAzCFNn5ffTIXtxBs6cMqiJ3HpOIpP7KtHIqOVvoxM93d4DRFfqNU27M0aMbAuimHcjkIp8l31qI-T_WRKaA",
    "interests": [
     "beaches",
+    "history",
     "outdoors",
     "popular"
    ],
@@ -1240,10 +1296,10 @@
    "name": "Aspen",
    "country": "United States",
    "price": 437,
-   "start_date": "2027-01-03",
-   "end_date": "2027-01-12",
+   "start_date": "2027-01-11",
+   "end_date": "2027-01-20",
    "stops": 1,
-   "flight_duration": 262,
+   "flight_duration": 286,
    "airline": "United",
    "airport": "ASE",
    "thumbnail": "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcSnmRLf6KW7SxcyXh-OqmUwy07jj2Sn0rt7jFeOnldMNzEw-39M0Oqg5veUrAefZa2pKXFayLeNfY0daOsJ8MamcTnw_yCXtFwTiSZA-Q",
@@ -1254,50 +1310,13 @@
    "planned": false
   },
   {
-   "id": "/m/0rrwt",
-   "name": "Sarasota",
-   "country": "United States",
-   "price": 445,
-   "start_date": "2026-12-24",
-   "end_date": "2026-12-30",
-   "stops": 1,
-   "flight_duration": 270,
-   "airline": "Southwest",
-   "airport": "SRQ",
-   "thumbnail": "https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQ2J2vYMViCWRJkkTTJ4fywD6T-dcVbH9FFFGniRs0bTx-Kwc-KitJe4jCiFtTa1ZXshh3cuIkXV_HZlUIWEVpwmieug36qBUGrmzj7Pg",
-   "interests": [
-    "beaches",
-    "outdoors"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/0rp8x",
-   "name": "Destin",
-   "country": "United States",
-   "price": 456,
-   "start_date": "2027-03-20",
-   "end_date": "2027-03-26",
-   "stops": 1,
-   "flight_duration": 450,
-   "airline": "Delta and Southwest",
-   "airport": "VPS",
-   "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcS8ud8QunDkeAboOWQAb8T697nEN7opYlt4q78bfnooF9vvTYzzuhGh-FSxC0uNQNArgzehgG_5DxeqGv_TJpbtwGAHxcmLy-dKVTbPqg",
-   "interests": [
-    "beaches",
-    "outdoors",
-    "popular"
-   ],
-   "planned": false
-  },
-  {
    "id": "/m/0d6hn",
    "name": "Havana",
    "country": "Cuba",
-   "price": 458,
-   "start_date": "2027-02-08",
-   "end_date": "2027-02-17",
-   "stops": 2,
+   "price": 454,
+   "start_date": "2027-01-18",
+   "end_date": "2027-01-26",
+   "stops": 1,
    "flight_duration": 320,
    "airline": "Southwest",
    "airport": "HAV",
@@ -1310,32 +1329,14 @@
    "planned": false
   },
   {
-   "id": "/m/0rsjf",
-   "name": "Daytona Beach",
-   "country": "United States",
-   "price": 482,
-   "start_date": "2027-01-02",
-   "end_date": "2027-01-09",
-   "stops": 1,
-   "flight_duration": 224,
-   "airline": "Delta",
-   "airport": "DAB",
-   "thumbnail": "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQtELvDIgo9HnfVU6tD4mNGJMbznlBgEZVNN4lYAu--2UaX-WYPBYQKIqXWlQMmuIDr4DuFb_2o-ON4v5aSmqhNuglpaJXeFisiRmSg9g",
-   "interests": [
-    "beaches",
-    "outdoors"
-   ],
-   "planned": false
-  },
-  {
    "id": "/m/0h7h6",
    "name": "Toronto",
    "country": "Canada",
-   "price": 504,
-   "start_date": "2027-01-08",
-   "end_date": "2027-01-14",
+   "price": 490,
+   "start_date": "2027-02-11",
+   "end_date": "2027-02-17",
    "stops": 1,
-   "flight_duration": 478,
+   "flight_duration": 120,
    "airline": "American and Air Canada",
    "airport": "YYZ",
    "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRYoaDkFWO8Zv4BUtmfOHDd3QvGJZci9lqWZfFVV90hiu-LIfCYQxG7KdPHrsY1qybwY_7HsDhO2sgzed6ynG04_NxiRZQlZhjUvR8K3A",
@@ -1367,28 +1368,10 @@
    "planned": false
   },
   {
-   "id": "/m/0s10p",
-   "name": "Sun Valley",
-   "country": "United States",
-   "price": 514,
-   "start_date": "2027-01-08",
-   "end_date": "2027-01-14",
-   "stops": 1,
-   "flight_duration": 1190,
-   "airline": "Alaska",
-   "airport": "SUN",
-   "thumbnail": "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQ4H_CpoqKMA9BRmS4K1cNqENw0ed89iME_aKb1CIYQ_HEbuC5ZqvHiQbGDy2nFOaZoU095CK-Z84uhoDaCMssZhYcxf19W5HW4BkEXzA",
-   "interests": [
-    "history",
-    "outdoors"
-   ],
-   "planned": false
-  },
-  {
    "id": "/m/052p7",
    "name": "Montreal",
    "country": "Canada",
-   "price": 516,
+   "price": 517,
    "start_date": "2027-01-21",
    "end_date": "2027-01-27",
    "stops": 1,
@@ -1405,22 +1388,20 @@
    "planned": false
   },
   {
-   "id": "/m/0f2tj",
-   "name": "New Orleans",
+   "id": "/m/0s10p",
+   "name": "Sun Valley",
    "country": "United States",
-   "price": 524,
-   "start_date": "2027-03-12",
-   "end_date": "2027-03-19",
+   "price": 525,
+   "start_date": "2027-01-28",
+   "end_date": "2027-02-03",
    "stops": 1,
-   "flight_duration": 110,
-   "airline": "Frontier and Southwest",
-   "airport": "MSY",
-   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRKcy-JaJJGCVBb1Pkn7ORTrgBF93OIwDFCc3JU32Ka5bfQK0h-llHXP5vIKLXqHXYUya-E6Bw_m-JWEePfd2zQ8SMJhLYy-nyW5g6LzQ",
+   "flight_duration": 1190,
+   "airline": "Alaska",
+   "airport": "SUN",
+   "thumbnail": "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQ4H_CpoqKMA9BRmS4K1cNqENw0ed89iME_aKb1CIYQ_HEbuC5ZqvHiQbGDy2nFOaZoU095CK-Z84uhoDaCMssZhYcxf19W5HW4BkEXzA",
    "interests": [
-    "beaches",
     "history",
-    "outdoors",
-    "popular"
+    "outdoors"
    ],
    "planned": false
   },
@@ -1428,12 +1409,12 @@
    "id": "/m/07ypt",
    "name": "Victoria",
    "country": "Canada",
-   "price": 541,
-   "start_date": "2027-01-09",
-   "end_date": "2027-01-16",
-   "stops": 1,
-   "flight_duration": 497,
-   "airline": "Alaska",
+   "price": 600,
+   "start_date": "2027-01-18",
+   "end_date": "2027-01-24",
+   "stops": 2,
+   "flight_duration": 1163,
+   "airline": "Air Canada, Delta, United, and WestJet",
    "airport": "YYJ",
    "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQXxvv2ni_q-qR7jTqued-jgMULnc30PRVvF4seCuOlgsjYyRx6rmunBbRZHY2SrEyGDyh8639Gtp-ICZtNrYKQoVtcrkgz8ZnJjZkEew",
    "interests": [
@@ -1446,12 +1427,12 @@
    "id": "/m/0b2h3",
    "name": "Monterrey",
    "country": "Mexico",
-   "price": 596,
-   "start_date": "2027-01-01",
-   "end_date": "2027-01-09",
+   "price": 601,
+   "start_date": "2027-02-15",
+   "end_date": "2027-02-24",
    "stops": 1,
-   "flight_duration": 330,
-   "airline": "American, Frontier, and Volaris",
+   "flight_duration": 341,
+   "airline": "Frontier, United, and Volaris",
    "airport": "MTY",
    "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRjAlEMfrRBCYdPpbsFAF85BRbEDIPQiObFPKs7usGpdLO1ett5NY08ai5G-7fyX_AwNHNOZsN3HnqbtAfrKxAhstRYrvwBd2At7SXntQ",
    "interests": [
@@ -1466,12 +1447,12 @@
    "id": "/m/05ksh",
    "name": "Ottawa",
    "country": "Canada",
-   "price": 605,
-   "start_date": "2027-01-04",
-   "end_date": "2027-01-10",
+   "price": 639,
+   "start_date": "2026-12-31",
+   "end_date": "2027-01-06",
    "stops": 2,
-   "flight_duration": 285,
-   "airline": "Air Canada and United",
+   "flight_duration": 304,
+   "airline": "Delta, United, and WestJet",
    "airport": "YOW",
    "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRIqq_MlCKzxi1sK6K0N71EoXQiiPemuYdwP3p7UD051XU9vauNeBXf1ojWfJmeL46ByVJV6g2chFLM7NQc4YefQujpxAYNw5bQupyKQg",
    "interests": [
@@ -1485,7 +1466,7 @@
    "id": "/m/02n49j",
    "name": "Mazatlán",
    "country": "Mexico",
-   "price": 654,
+   "price": 648,
    "start_date": "2026-12-31",
    "end_date": "2027-01-06",
    "stops": 1,
@@ -1505,12 +1486,12 @@
    "id": "/m/0pmp2",
    "name": "Québec City",
    "country": "Canada",
-   "price": 708,
-   "start_date": "2027-01-07",
-   "end_date": "2027-01-13",
+   "price": 712,
+   "start_date": "2027-02-11",
+   "end_date": "2027-02-17",
    "stops": 1,
-   "flight_duration": 327,
-   "airline": "Air Canada and United",
+   "flight_duration": 371,
+   "airline": "Air Canada",
    "airport": "YQB",
    "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSe7Tz7T61AzbmX7RmAAA2tEeTrwOn_vBoUiWiqyhqZL8gNGCs-8Yu6fAWOYKCDxuyEGYsNgbAWnn57hg",
    "interests": [
@@ -1527,7 +1508,7 @@
    "start_date": "2027-01-28",
    "end_date": "2027-02-03",
    "stops": 2,
-   "flight_duration": 1013,
+   "flight_duration": 946,
    "airline": "Aeromexico and Delta",
    "airport": "DGO",
    "thumbnail": "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRuPYm7Flvu-7C4CnbSMpWUWXau4G27Ypyn24u5MwrJxnKnt6FYBNHD5Mr0YLSah-OucZxk2o1ciNnM9T40LooGmk_W_Z3N69rj_iPUjQ",
@@ -1537,30 +1518,12 @@
    "planned": true
   },
   {
-   "id": "/m/01cxyk",
-   "name": "Varadero",
-   "country": "Cuba",
-   "price": 836,
-   "start_date": "2026-12-04",
-   "end_date": "2026-12-10",
-   "stops": 1,
-   "flight_duration": 870,
-   "airline": "American",
-   "airport": "VRA",
-   "thumbnail": "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTV2stLC555Rc2sRIF6sBmnM5W_dtGXuYb_CFXo7G1s6Z6G_k7BxQ_rptv-f2cZjVQymu7Dm44u8L6mpqFdSDpR7RBK3ltWP5kx9hojgA",
-   "interests": [
-    "beaches",
-    "outdoors"
-   ],
-   "planned": false
-  },
-  {
    "id": "/m/0gv10",
    "name": "Nantucket",
    "country": "United States",
-   "price": 850,
-   "start_date": "2027-01-11",
-   "end_date": "2027-01-17",
+   "price": 796,
+   "start_date": "2027-02-01",
+   "end_date": "2027-02-07",
    "stops": 2,
    "flight_duration": 433,
    "airline": "Cape Air and American",
@@ -1573,17 +1536,35 @@
    "planned": false
   },
   {
+   "id": "/m/010vmb",
+   "name": "Walla Walla",
+   "country": "United States",
+   "price": 910,
+   "start_date": "2026-12-10",
+   "end_date": "2026-12-16",
+   "stops": 2,
+   "flight_duration": 694,
+   "airline": "American and Alaska",
+   "airport": "ALW",
+   "thumbnail": "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcSjwKj7Cbtn1XGHvMdgWmDgHymHHMT-JHke1FtimZJpWZK7QtaYuUQbYzY9v366LffUscUmTPONhs9BEiJLd5S4InaEdwtt396Rn6AJ1A",
+   "interests": [
+    "history",
+    "outdoors"
+   ],
+   "planned": false
+  },
+  {
    "id": "/m/0bwb3",
    "name": "Telluride",
    "country": "United States",
-   "price": 887,
-   "start_date": "2027-01-29",
-   "end_date": "2027-02-04",
+   "price": 942,
+   "start_date": "2027-02-05",
+   "end_date": "2027-02-11",
    "stops": 1,
    "flight_duration": 277,
    "airline": "Key Lime Air and United",
    "airport": "TEX",
-   "thumbnail": "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRFgGElbbPg1g4N5_9MgSP9foMylLLDLquoSLOFMIehvEibOcnl2HZziZxU_vR9Gey9ZQq0l53s8Qf6KJuT-OEhESfzKxwz8CzQloxlRA",
+   "thumbnail": "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQ7oCHU12zRdd3Y0khlikrI0sVh-zLJPeACbCcsSlAGLOi5igasDE5MbsvndEp3CyMsCgq0hglMGptzBjm0uKPGvXZByKOaUuUo6Th0HA",
    "interests": [
     "outdoors"
    ],
@@ -1785,6 +1766,25 @@
    "interests": [
     "beaches",
     "outdoors",
+    "popular"
+   ],
+   "planned": false
+  },
+  {
+   "id": "/m/02j3w",
+   "name": "Des Moines",
+   "country": "United States",
+   "price": null,
+   "start_date": null,
+   "end_date": null,
+   "stops": null,
+   "flight_duration": null,
+   "airline": null,
+   "airport": null,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrFeQc68JjqSYJZkTYeSmo4g4Z_8rB2rWB469RbTBsCOlKUFUGAlmst15s98CI-gmc6LQLbv3pyv6luq9vJMFuMdWllvYeXlle6aNo-A",
+   "interests": [
+    "beaches",
+    "history",
     "popular"
    ],
    "planned": false
@@ -2043,8 +2043,8 @@
    "name": "San Salvador Island",
    "country": "Bahamas",
    "price": null,
-   "start_date": "2026-12-04",
-   "end_date": "2026-12-10",
+   "start_date": "2026-12-10",
+   "end_date": "2026-12-16",
    "stops": null,
    "flight_duration": null,
    "airline": null,
@@ -2057,13 +2057,31 @@
    "planned": false
   },
   {
+   "id": "/m/01cxyk",
+   "name": "Varadero",
+   "country": "Cuba",
+   "price": null,
+   "start_date": "2026-12-10",
+   "end_date": "2026-12-17",
+   "stops": null,
+   "flight_duration": null,
+   "airline": null,
+   "airport": null,
+   "thumbnail": "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTV2stLC555Rc2sRIF6sBmnM5W_dtGXuYb_CFXo7G1s6Z6G_k7BxQ_rptv-f2cZjVQymu7Dm44u8L6mpqFdSDpR7RBK3ltWP5kx9hojgA",
+   "interests": [
+    "beaches",
+    "outdoors"
+   ],
+   "planned": false
+  },
+  {
    "id": "/m/0r26c",
    "name": "Napa",
    "country": "United States",
    "price": null,
    "start_date": "2027-04-01",
    "end_date": "2027-04-08",
-   "stops": null,
+   "stops": 0,
    "flight_duration": null,
    "airline": null,
    "airport": null,
@@ -2176,7 +2194,7 @@
    "flight_duration": null,
    "airline": null,
    "airport": null,
-   "thumbnail": "https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcSqJkQBSmWUNjFEthdqz82-JgsEF0a5-bKZgNnUGTsJnG17W2xNjTmMg-qswDwVPGuW4a4YI5FQPy_sviVGi9T-8V78NrO-igU5KNV9gw",
+   "thumbnail": "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRHWvEZA-ciLnypEKFMhGG85D7QkMnCi0YYQjLl54Oj0gSR0sCulkQWF50aIb_MfKc2wSmXFVjEoaRcflWtzXFmwirtQAdieMOhztHFww",
    "interests": [
     "beaches"
    ],
@@ -2229,24 +2247,6 @@
    "airport": null,
    "thumbnail": "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQR5yYx28AnwRohN3IQwXVvwGyNLt2qORi73LDrym_mPlfkJvssv02MMNyJakq88-qno1LVoXUHHa5jfeht4UO4Ptj4cWWHOKiOz0_cdQ",
    "interests": [
-    "outdoors"
-   ],
-   "planned": false
-  },
-  {
-   "id": "/m/010vmb",
-   "name": "Walla Walla",
-   "country": "United States",
-   "price": null,
-   "start_date": null,
-   "end_date": null,
-   "stops": null,
-   "flight_duration": null,
-   "airline": null,
-   "airport": null,
-   "thumbnail": "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcSjwKj7Cbtn1XGHvMdgWmDgHymHHMT-JHke1FtimZJpWZK7QtaYuUQbYzY9v366LffUscUmTPONhs9BEiJLd5S4InaEdwtt396Rn6AJ1A",
-   "interests": [
-    "history",
     "outdoors"
    ],
    "planned": false
@@ -2393,8 +2393,8 @@
    "name": "Ciudad Juárez",
    "country": "Mexico",
    "price": null,
-   "start_date": "2026-12-04",
-   "end_date": "2026-12-10",
+   "start_date": "2026-12-10",
+   "end_date": "2026-12-16",
    "stops": null,
    "flight_duration": null,
    "airline": null,
