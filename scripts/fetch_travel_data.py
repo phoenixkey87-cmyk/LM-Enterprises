@@ -125,21 +125,32 @@ def photos_reviews_due(prev_hotel, now, days, field):
     return ts is None or now - ts >= timedelta(days=days)
 
 
+def section_on(cfg, name):
+    """Sections can be switched off in config "sections" (default on)."""
+    return bool((cfg.get("sections") or {}).get(name, True))
+
+
+def deal_origins(cfg):
+    """Cities the Fare Deals carousel shows. Falls back to the single origin."""
+    return (cfg.get("deals") or {}).get("origins") or [cfg["origin"]]
+
+
 def plan_calls(cfg, lookup, prev_stays, now):
     """Return {category: count}. Mirrors exactly what run() will request."""
     days = cfg.get("photos_reviews_refresh_days", 7)
     ph = prev_hotels(prev_stays)
+    cal_on, stays_on = section_on(cfg, "calendar"), section_on(cfg, "stays")
     c = {
         "flights autocomplete": sum(1 for d in flight_destinations(cfg)
-                                    if not d.get("airport") and d["id"] not in lookup["airports"]),
+                                    if not d.get("airport") and d["id"] not in lookup["airports"]) if cal_on else 0,
         "hotels autocomplete": sum(1 for _, h in hotels_of(cfg)
-                                   if not h.get("property_token") and h["id"] not in lookup["hotels"]),
-        "flights deals": 1,
-        "travel explore": len(cfg["explore"]["interests"]),
-        "flights calendar": len(flight_destinations(cfg)),
+                                   if not h.get("property_token") and h["id"] not in lookup["hotels"]) if stays_on else 0,
+        "flights deals": len(deal_origins(cfg)),
+        "travel explore": len(cfg["explore"]["interests"]) if section_on(cfg, "explore") else 0,
+        "flights calendar": len(flight_destinations(cfg)) if cal_on else 0,
         "hotel details": 0, "hotel price calendar": 0, "hotel photos": 0, "hotel reviews": 0,
     }
-    for _, h in hotels_of(cfg):
+    for _, h in (hotels_of(cfg) if stays_on else []):
         c["hotel details"] += 1
         c["hotel price calendar"] += 1
         if photos_reviews_due(ph.get(h["id"]), now, days, "photos"):
@@ -166,8 +177,10 @@ def run(cfg, lookup, prev, client, now):
             print("WARN:", warnings[-1])
             return None
 
+    cal_on, stays_on = section_on(cfg, "calendar"), section_on(cfg, "stays")
+
     # --- Resolve IDs once (cached in data/lookup.json) --------------------------------
-    for d in flight_destinations(cfg):
+    for d in (flight_destinations(cfg) if cal_on else []):
         if d.get("airport"):
             d["_resolved_airport"] = d["airport"]
             continue
@@ -183,7 +196,7 @@ def run(cfg, lookup, prev, client, now):
                 print("WARN:", warnings[-1])
         d["_resolved_airport"] = code
 
-    for d, h in hotels_of(cfg):
+    for d, h in (hotels_of(cfg) if stays_on else []):
         token = h.get("property_token") or lookup["hotels"].get(h["id"])
         if not token:
             resp = attempt("hotel lookup " + h["id"], lambda: client.get(
@@ -196,19 +209,34 @@ def run(cfg, lookup, prev, client, now):
                 print("WARN:", warnings[-1])
         h["_token"] = token
 
-    # --- Flights Deals ------------------------------------------------------------------
+    # --- Flights Deals (one call per carousel city) --------------------------------------
     w = cfg["date_windows"]["deals"]
-    resp = attempt("flights deals", lambda: client.get(
-        "google_flights_deals", departure_id=origin, type=1,
-        outbound_date="%s,%s" % (day(now, w["start_offset_days"]), day(now, w["end_offset_days"])),
-        trip_length=cfg["trip_lengths"]["deals"], **G))
-    if resp is not None:
-        out["fares"] = {"updated_at": ts, "stale_hours": cfg["stale_hours"], "origin": origin, "currency": cfg["currency"],
-                        "deals": N.normalize_deals(resp, cfg["deals"]["max_items"])}
+    prev_fares = prev.get("fares") or {}
+    prev_origins = {o["airport"]: o for o in prev_fares.get("origins") or []}
+    if not prev_origins and prev_fares.get("origin"):   # older single-city file
+        prev_origins[prev_fares["origin"]] = {"airport": prev_fares["origin"], "label": prev_fares["origin"],
+                                              "updated_at": prev_fares.get("updated_at"), "deals": prev_fares.get("deals", [])}
+    origins, fetched = [], False
+    for o in deal_origins(cfg):
+        resp = attempt("flights deals " + o["airport"], lambda: client.get(
+            "google_flights_deals", departure_id=o["airport"], type=1,
+            outbound_date="%s,%s" % (day(now, w["start_offset_days"]), day(now, w["end_offset_days"])),
+            trip_length=cfg["trip_lengths"]["deals"], **G))
+        if resp is not None:
+            fetched = True
+            origins.append({"airport": o["airport"], "label": o["label"], "updated_at": ts,
+                            "deals": N.normalize_deals(resp, cfg["deals"]["max_items"])})
+        elif o["airport"] in prev_origins and prev_origins[o["airport"]].get("updated_at"):
+            old = dict(prev_origins[o["airport"]], label=o["label"])   # keeps its old updated_at, so the page greys it out
+            origins.append(old)
+    if fetched and origins:
+        first = origins[0]
+        out["fares"] = {"updated_at": ts, "stale_hours": cfg["stale_hours"], "origin": first["airport"],
+                        "currency": cfg["currency"], "deals": first["deals"], "origins": origins}
 
     # --- Travel Explore -----------------------------------------------------------------
     batches = []
-    for it in cfg["explore"]["interests"]:
+    for it in (cfg["explore"]["interests"] if section_on(cfg, "explore") else []):
         params = dict(departure_id=origin, month=0, type=1,
                       travel_duration=cfg["trip_lengths"]["explore_travel_duration"], **G)
         if it["id"] != "0":
@@ -226,7 +254,7 @@ def run(cfg, lookup, prev, client, now):
     rt = cfg["trip_lengths"]["calendar_round_trip_days"]
     prev_routes = {r["id"]: r for r in (prev.get("calendar") or {}).get("routes", [])}
     routes = []
-    for d in flight_destinations(cfg):
+    for d in (flight_destinations(cfg) if cal_on else []):
         code = d.get("_resolved_airport")
         if not code:
             if d["id"] in prev_routes:
@@ -249,7 +277,7 @@ def run(cfg, lookup, prev, client, now):
     days = cfg.get("photos_reviews_refresh_days", 7)
     old = prev_hotels(prev.get("stays"))
     stay_dests = []
-    for d in cfg["destinations"]:
+    for d in (cfg["destinations"] if stays_on else []):
         if not d.get("featured") or not d.get("hotels"):
             continue
         hotels = []

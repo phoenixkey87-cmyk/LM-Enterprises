@@ -154,18 +154,19 @@
     });
     return best;
   }
-  function liveText() { return 'Live prices from ' + (fromCity || ORIGIN) + ' on Google Flights \u2197'; }
-  function liveLink(dest, out, ret) {
+  function liveText(from) { return 'Live prices from ' + (from || fromCity || ORIGIN) + ' on Google Flights \u2197'; }
+  // `from` fixes the departure city (Fare Deals cards); without it the visitor's own airport is used.
+  function liveLink(dest, out, ret, from) {
     var a = h('a', { class: 'td-live', target: '_blank', rel: 'noopener noreferrer' });
-    var item = { el: a, dest: dest, out: out, ret: ret };
+    var item = { el: a, dest: dest, out: out, ret: ret, from: from };
     liveLinks.push(item);
     drawLive(item);
     return a;
   }
   function drawLive(it) {
-    it.el.href = flightsUrl(it.dest, it.out, it.ret);
-    it.el.textContent = liveText();
-    it.el.setAttribute('aria-label', liveText().replace(' \u2197', '') + ' for ' + it.dest + ' (opens in a new tab)');
+    it.el.href = flightsUrl(it.dest, it.out, it.ret, it.from);
+    it.el.textContent = liveText(it.from);
+    it.el.setAttribute('aria-label', liveText(it.from).replace(' \u2197', '') + ' for ' + it.dest + ' (opens in a new tab)');
   }
   function refreshLive() {
     liveLinks = liveLinks.filter(function (it) { return document.body.contains(it.el); });
@@ -191,50 +192,116 @@
   }
   var ERR = "This data isn't available right now. Message Phoenix and I'll check current options by hand.";
 
-  /* ---------- Fare Deals ---------- */
+  /* ---------- Fare Deals: carousel, one slide per departure city ---------- */
+  var fares = { origins: [], i: 0, data: null, tabs: [] };
   function renderFares(data) {
     var box = $('td-fares-body');
     if (!data || !Array.isArray(data.deals)) return setState(box, 'error', ERR);
-    if (!data.deals.length) return setState(box, 'empty', 'No fare deals found in the latest update. Check back tomorrow.');
-    var stale = isStale(data.updated_at);
-    updatedNote('td-fares-updated', data.updated_at);
-    var grid = h('div', { class: 'td-grid' });
-    data.deals.forEach(function (d) {
-      var priced = isNum(d.price) && !stale;
-      var dates = fmtRange(d.start_date, d.end_date);
-      var code = d.arrival_airport_code || '';
-      var card = h('article', { class: 'td-card' + (stale ? ' is-stale' : '') });
-      if (isNum(d.discount_percentage) && !stale) card.appendChild(h('span', { class: 'td-badge deal', text: Math.round(d.discount_percentage) + '% below typical' }));
-      card.appendChild(h('h4', { text: d.destination }));
-      card.appendChild(h('div', { class: 'route', text: ORIGIN + ' \u2192 ' + (code || d.destination) + ' \u2022 round trip' }));
-      card.appendChild(h('div', { class: 'price' }, [
-        h('small', { text: 'Starting from, per person' }),
-        priced ? document.createTextNode(money(d.price)) : notVerified(stale ? '(older than ' + staleLabel() + ')' : '')
-      ]));
-      card.appendChild(h('div', { class: 'meta' }, [
-        dates ? dates : notVerified('dates'), h('br'),
-        [d.airline, stopsText(d.stops)].filter(Boolean).join(' \u2022 ') || ''
-      ]));
-      if (priced) card.appendChild(est(d.price, 'flight')); else card.appendChild(h('div', { class: 'est' }));
-      card.appendChild(liveLink(code || d.destination, d.start_date, d.end_date));
-      card.appendChild(ctaLink('Plan this trip with Phoenix', function (n) {
-        return mailHref('Trip inquiry: ' + d.destination + ' from ' + (fromCity || ORIGIN), [
-          'Hi Phoenix Travel,', '',
-          "I'd like help planning a trip.",
-          'Destination: ' + d.destination + (d.country ? ', ' + d.country : ''),
-          'Dates: ' + (dates || 'flexible'),
-          'Fare shown: ' + (priced ? 'starting from ' + money(d.price) + ' per person (Google Flights via SerpApi, updated ' + fmtUpdated(data.updated_at) + ', subject to change)' : 'not verified'),
-          fromLine(), n > 1 ? 'Travelers: ' + n : null, '',
-          'I understand planning fees apply and that Phoenix does not sell fares directly.'
-        ]);
-      }));
-      grid.appendChild(card);
+    var origins = Array.isArray(data.origins) && data.origins.length ? data.origins
+      : [{ airport: data.origin || ORIGIN, label: data.origin || ORIGIN, updated_at: data.updated_at, deals: data.deals }];
+    origins = origins.filter(function (o) { return o && Array.isArray(o.deals) && o.deals.length; });
+    if (!origins.length) return setState(box, 'empty', 'No fare deals found in the latest update. Check back soon.');
+    fares.origins = origins; fares.data = data;
+    clear(box); box.removeAttribute('aria-busy');
+
+    var prev = h('button', { type: 'button', class: 'td-car-btn', 'aria-label': 'Previous city', text: '\u2039' });
+    var next = h('button', { type: 'button', class: 'td-car-btn', 'aria-label': 'Next city', text: '\u203A' });
+    var tabs = h('div', { class: 'td-car-tabs', role: 'tablist', 'aria-label': 'Departure city' });
+    fares.tabs = origins.map(function (o, i) {
+      var t = h('button', { type: 'button', role: 'tab', class: 'td-car-tab', id: 'td-fares-tab-' + i,
+        'aria-controls': 'td-fares-slide', text: o.label });
+      t.addEventListener('click', function () { showFares(i); });
+      tabs.appendChild(t);
+      return t;
     });
-    clear(box); box.removeAttribute('aria-busy'); box.appendChild(grid);
-    clampRows(box, grid, { rows: ROWS });
+    tabs.addEventListener('keydown', function (e) {
+      var step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (!step) return;
+      e.preventDefault(); showFares(fares.i + step); fares.tabs[fares.i].focus();
+    });
+    prev.addEventListener('click', function () { showFares(fares.i - 1); });
+    next.addEventListener('click', function () { showFares(fares.i + 1); });
+    box.appendChild(h('div', { class: 'td-car-bar' }, [prev, tabs, next]));
+    box.appendChild(h('p', { class: 'td-car-count', id: 'td-fares-where', 'aria-live': 'polite' }));
+    box.appendChild(h('div', { id: 'td-fares-slide', role: 'tabpanel', class: 'td-car-slide' }));
+
+    // Swipe left/right on phones
+    var slide = $('td-fares-slide'), x0 = null;
+    slide.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    slide.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 60) showFares(fares.i + (dx < 0 ? 1 : -1));
+    });
+
+    showFares(matchOrigin(fromCity));
+  }
+  function matchOrigin(v) {
+    v = String(v || '').toUpperCase();
+    if (!v) return 0;
+    for (var i = 0; i < fares.origins.length; i++) {
+      var o = fares.origins[i];
+      if (o.airport === v || o.label.toUpperCase() === v) return i;
+    }
+    return fares.i || 0;
+  }
+  function showFares(i) {
+    var n = fares.origins.length;
+    if (!n) return;
+    fares.i = ((i % n) + n) % n;
+    var o = fares.origins[fares.i], slide = $('td-fares-slide');
+    fares.tabs.forEach(function (t, k) {
+      t.setAttribute('aria-selected', k === fares.i ? 'true' : 'false');
+      t.tabIndex = k === fares.i ? 0 : -1;
+    });
+    var tab = fares.tabs[fares.i];
+    slide.setAttribute('aria-labelledby', tab.id);
+    if (tab.scrollIntoView && tab.parentNode.scrollWidth > tab.parentNode.clientWidth) {
+      tab.parentNode.scrollLeft = tab.offsetLeft - tab.parentNode.clientWidth / 2 + tab.clientWidth / 2;
+    }
+    $('td-fares-where').textContent = 'Round-trip deals from ' + o.label + ' (' + o.airport + '), city ' + (fares.i + 1) + ' of ' + n;
+    updatedNote('td-fares-updated', o.updated_at);
+    var stale = isStale(o.updated_at);
+    var grid = h('div', { class: 'td-grid' });
+    o.deals.forEach(function (d) { grid.appendChild(fareCard(d, o, stale)); });
+    clear(slide); slide.appendChild(grid);
+    liveLinks = liveLinks.filter(function (it) { return document.body.contains(it.el); });
+    clampRows(slide, grid, { rows: ROWS });
+  }
+  function fareCard(d, o, stale) {
+    var priced = isNum(d.price) && !stale;
+    var dates = fmtRange(d.start_date, d.end_date);
+    var code = d.arrival_airport_code || '';
+    var card = h('article', { class: 'td-card' + (stale ? ' is-stale' : '') });
+    if (isNum(d.discount_percentage) && !stale) card.appendChild(h('span', { class: 'td-badge deal', text: Math.round(d.discount_percentage) + '% below typical' }));
+    card.appendChild(h('h4', { text: d.destination }));
+    card.appendChild(h('div', { class: 'route', text: o.airport + ' \u2192 ' + (code || d.destination) + ' \u2022 round trip' }));
+    card.appendChild(h('div', { class: 'price' }, [
+      h('small', { text: 'Starting from, per person' }),
+      priced ? document.createTextNode(money(d.price)) : notVerified(stale ? '(older than ' + staleLabel() + ')' : '')
+    ]));
+    card.appendChild(h('div', { class: 'meta' }, [
+      dates ? dates : notVerified('dates'), h('br'),
+      [d.airline, stopsText(d.stops)].filter(Boolean).join(' \u2022 ') || ''
+    ]));
+    if (priced) card.appendChild(est(d.price, 'flight')); else card.appendChild(h('div', { class: 'est' }));
+    card.appendChild(liveLink(code || d.destination, d.start_date, d.end_date, o.airport));
+    card.appendChild(ctaLink('Plan this trip with Phoenix', function (n) {
+      return mailHref('Trip inquiry: ' + d.destination + ' from ' + o.label, [
+        'Hi Phoenix Travel,', '',
+        "I'd like help planning a trip.",
+        'Destination: ' + d.destination + (d.country ? ', ' + d.country : ''),
+        'Departing from: ' + o.label + ' (' + o.airport + ')',
+        'Dates: ' + (dates || 'flexible'),
+        'Fare shown: ' + (priced ? 'starting from ' + money(d.price) + ' per person (Google Flights via SerpApi, updated ' + fmtUpdated(o.updated_at) + ', subject to change)' : 'not verified'),
+        n > 1 ? 'Travelers: ' + n : null, '',
+        'I understand planning fees apply and that Phoenix does not sell fares directly.'
+      ]);
+    }));
+    return card;
   }
 
-  /* ---------- Show cards in rows (2 rows, then "Show more") ---------- */
+ /* ---------- Show cards in rows (2 rows, then "Show more") ---------- */
   var ROWS = 2, clampers = {};
   function clampRows(box, grid, state) {
     var cards = grid.children;
@@ -622,6 +689,7 @@
       fromCity = cleanFrom(f.value);
       try { if (fromCity) localStorage.setItem('td-from', fromCity); else localStorage.removeItem('td-from'); } catch (e) { /* private mode */ }
       refreshLive(); refreshEstimates(); drawGo();
+      if (fares.origins.length) { var m = matchOrigin(fromCity); if (m !== fares.i) showFares(m); }
     }
     f.addEventListener('input', setFrom);
     [to, ret].forEach(function (el) { if (el) el.addEventListener('input', drawGo); });

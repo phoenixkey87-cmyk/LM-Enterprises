@@ -105,6 +105,18 @@
 .td-card.is-stale .price, .td-stay.is-stale .price { color: #78909c; font-size: 1.1rem; }
 .nv { color: #90a4ae; font-style: italic; }
 
+/* Fare Deals city carousel */
+.td-car-bar { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
+.td-car-tabs { display: flex; gap: 0.5rem; overflow-x: auto; flex: 1 1 auto; min-width: 0; padding: 0.3rem 0.1rem; scrollbar-width: thin; scroll-behavior: smooth; justify-content: safe center; }
+.td-car-tab { flex: none; background: #0a0f1a; color: #b0bec5; border: 1px solid #1e3a5f; border-radius: 50px; padding: 0.5rem 1rem; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; min-height: 40px; white-space: nowrap; }
+.td-car-tab:hover { border-color: #4fc3f7; color: #fff; }
+.td-car-tab[aria-selected="true"] { background: linear-gradient(135deg, #4fc3f7, #0288d1); color: #0a0f1a; border-color: transparent; }
+.td-car-btn { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid #4fc3f7; background: #111827; color: #4fc3f7; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.td-car-btn:hover { background: rgba(79, 195, 247, 0.12); }
+.td-car-count { text-align: center; color: #78909c; font-size: 0.85rem; margin: 0.2rem 0 1rem; }
+.td-car-slide { animation: td-fade 0.25s ease; }
+@keyframes td-fade { from { opacity: 0.3; } to { opacity: 1; } }
+
 /* States */
 .td-state { text-align: center; color: #90a4ae; padding: 2rem 1rem; border: 1px dashed #1e3a5f; border-radius: 16px; }
 .td-state.error { color: #ffab91; }
@@ -191,4 +203,6 @@ dialog.td-lb::backdrop { background: rgba(5, 8, 14, 0.92); }
 }
 @media (prefers-reduced-motion: reduce) {
   .td-card, .td-card:hover { transition: none; transform: none; }
+  .td-car-slide { animation: none; }
+  .td-car-tabs { scroll-behavior: auto; }
 }
