@@ -41,7 +41,22 @@
 }
 .td-group label { font-weight: 600; font-size: 0.9rem; color: #e0e6ed; }
 .td-group input { width: 5rem; }
-.td-group input.td-from { width: 17rem; max-width: 100%; }
+.td-search { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.6fr); gap: 0.9rem 1rem; max-width: 1050px; align-items: end; }
+@media (max-width: 900px) { .td-search { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.td-search > * { min-width: 0; }
+.td-search .td-search-h, .td-search .hint, .td-search .td-go { grid-column: 1 / -1; }
+.td-search .td-search-h { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: #fff; text-align: center; margin: 0; }
+@media (max-width: 900px) { .td-search .td-sf-wide { grid-column: span 2; } }
+.td-sf { display: flex; flex-direction: column; gap: 0.35rem; }
+.td-sf label { font-size: 0.75rem; color: #78909c; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+.td-search input { width: 100%; min-width: 0; color-scheme: dark; }
+.td-from-row { display: flex; gap: 0.5rem; }
+.td-from-row input { flex: 1 1 auto; }
+.td-locate { flex: none; padding: 0.55rem 0.9rem; font-size: 0.8rem; white-space: nowrap; background: transparent; }
+.td-locate[disabled] { opacity: 0.6; cursor: wait; }
+.td-go { justify-self: center; text-align: center; }
+.td-search .td-loc-status { color: #4fc3f7; min-height: 0; }
+.td-search .td-loc-status:empty { display: none; }
 .td-live { display: block; color: #4fc3f7; font-size: 0.8rem; margin-bottom: 0.75rem; text-decoration: underline; text-underline-offset: 2px; }
 .td-live:hover { color: #fff; }
 .td-pick .td-live { margin: 0.4rem 0 0; }
@@ -158,7 +173,10 @@ dialog.td-lb::backdrop { background: rgba(5, 8, 14, 0.92); }
 @media (max-width: 600px) {
   .tdata h3.td-h { font-size: 1.25rem; }
   .td-field { font-size: 16px; } /* stops iPhone Safari zooming in on tap */
-  .td-group input.td-from { width: 100%; }
+  .td-search { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .td-from-row { flex-wrap: wrap; }
+  .td-locate { flex: 1 1 100%; min-height: 44px; }
+  .td-go { justify-self: stretch; min-height: 44px; }
   .td-card .cta { min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .td-live { padding: 0.35rem 0; }
   .td-months { grid-template-columns: minmax(0, 1fr); }

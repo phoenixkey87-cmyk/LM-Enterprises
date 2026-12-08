@@ -1496,13 +1496,27 @@
             <span class="credit">Fares via Google Flights and stays via Google Hotels, through SerpApi.</span>
         </div>
 
-        <div class="td-group">
-            <label for="td-from">Flying from</label>
-            <input type="text" id="td-from" class="td-field td-from" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Airport or city, e.g. DFW or Chicago" aria-describedby="td-from-hint">
-            <label for="td-travelers">Travelers in your group</label>
-            <input type="number" id="td-travelers" class="td-field" min="1" max="50" value="1" inputmode="numeric">
-            <p class="hint" id="td-from-hint">Prices below are from St. Louis (STL). Enter your airport and every fare and calendar day gets a link to live prices from your city on Google Flights.</p>
-            <p class="hint">Travelers multiplies the prices for a quick group estimate. Estimate, not a quote.</p>
+        <div class="td-group td-search" role="search" aria-label="Search live fares from your airport">
+            <h3 class="td-search-h">Search fares from your city</h3>
+            <div class="td-sf td-sf-wide">
+                <label for="td-from">From</label>
+                <div class="td-from-row">
+                    <input type="text" id="td-from" class="td-field" list="td-airports" maxlength="40" autocomplete="off" spellcheck="false" placeholder="City or airport" aria-describedby="td-from-hint">
+                    <button type="button" id="td-locate" class="btn btn-secondary td-locate">Use my location</button>
+                </div>
+            </div>
+            <div class="td-sf td-sf-wide">
+                <label for="td-to">To</label>
+                <input type="text" id="td-to" class="td-field" list="td-airports" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Anywhere, or a city">
+            </div>
+            <div class="td-sf"><label for="td-depart">Depart</label><input type="date" id="td-depart" class="td-field"></div>
+            <div class="td-sf"><label for="td-return">Return</label><input type="date" id="td-return" class="td-field"></div>
+            <div class="td-sf"><label for="td-travelers">Travelers</label><input type="number" id="td-travelers" class="td-field" min="1" max="50" value="1" inputmode="numeric"></div>
+            <a id="td-search" class="btn btn-primary td-go" target="_blank" rel="noopener noreferrer" href="https://www.google.com/travel/flights">Search live fares &#8599;</a>
+            <p class="hint td-loc-status" id="td-loc-status" role="status" aria-live="polite"></p>
+            <p class="hint" id="td-from-hint">Search opens live prices on Google Flights. The deals below were found from St. Louis (STL); once you set your airport, each one gets a link to live prices from your city. Your location stays on your device and is only used to pick the nearest airport.</p>
+            <p class="hint">Travelers multiplies the prices below for a quick group estimate. Estimate, not a quote.</p>
+            <datalist id="td-airports"></datalist>
         </div>
 
         <!-- Fare Deals -->
@@ -1513,7 +1527,7 @@
 
         <!-- Explore -->
         <h3 class="td-h" id="td-explore-h">Where Can I Go?</h3>
-        <p class="td-sub">Filter the latest STL fares by budget, month, interest, or nonstop</p>
+        <p class="td-sub">Filter the latest STL fares by budget, month, interest, or nonstop. Flying from somewhere else? Use the search above with &ldquo;To&rdquo; left blank to see where you can go from your city.</p>
         <p class="td-updated" id="td-explore-updated"></p>
         <div class="td-filters" id="td-explore-filters" hidden>
             <div class="f"><label for="td-f-budget">Budget (per person)</label>

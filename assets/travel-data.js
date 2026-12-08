@@ -108,11 +108,51 @@
     v = String(v || '').replace(/[^A-Za-z .,'-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
     return /^[A-Za-z]{3}$/.test(v) ? v.toUpperCase() : v;
   }
-  function flightsUrl(dest, out, ret) {
-    var q = 'Flights to ' + dest + ' from ' + (fromCity || ORIGIN);
+  function flightsUrl(dest, out, ret, from) {
+    from = from || fromCity || ORIGIN;
+    var q = dest ? 'Flights to ' + dest + ' from ' + from : 'Flights from ' + from;
     if (parseDay(out)) q += ' on ' + out;
     if (parseDay(out) && parseDay(ret)) q += ' through ' + ret;
     return 'https://www.google.com/travel/flights?q=' + encodeURIComponent(q);
+  }
+
+  /* ---------- Major airports, for "Use my location" and type-ahead ---------- */
+  // [code, city, lat, lon]. Location is matched in the browser only; it is never sent or stored.
+  var AIRPORTS = [
+    ['ABQ','Albuquerque',35.04,-106.61],['ANC','Anchorage',61.17,-150.00],['ATL','Atlanta',33.64,-84.43],
+    ['AUS','Austin',30.19,-97.67],['BDL','Hartford',41.94,-72.68],['BHM','Birmingham',33.56,-86.75],
+    ['BNA','Nashville',36.12,-86.68],['BOI','Boise',43.56,-116.22],['BOS','Boston',42.36,-71.01],
+    ['BUF','Buffalo',42.94,-78.73],['BWI','Baltimore',39.18,-76.67],['CHS','Charleston',32.90,-80.04],
+    ['CLE','Cleveland',41.41,-81.85],['CLT','Charlotte',35.21,-80.94],['CMH','Columbus',40.00,-82.89],
+    ['CVG','Cincinnati',39.05,-84.66],['DCA','Washington, DC',38.85,-77.04],['DEN','Denver',39.86,-104.67],
+    ['DFW','Dallas',32.90,-97.04],['DSM','Des Moines',41.53,-93.66],['DTW','Detroit',42.21,-83.35],
+    ['ELP','El Paso',31.81,-106.38],['FLL','Fort Lauderdale',26.07,-80.15],['GRR','Grand Rapids',42.88,-85.52],
+    ['GSP','Greenville',34.90,-82.22],['HNL','Honolulu',21.32,-157.92],['IAH','Houston',29.99,-95.34],
+    ['ICT','Wichita',37.65,-97.43],['IND','Indianapolis',39.72,-86.29],['JAX','Jacksonville',30.49,-81.69],
+    ['JFK','New York',40.64,-73.78],['LAS','Las Vegas',36.08,-115.15],['LAX','Los Angeles',33.94,-118.41],
+    ['LIT','Little Rock',34.73,-92.22],['MCI','Kansas City',39.30,-94.71],['MCO','Orlando',28.43,-81.31],
+    ['MEM','Memphis',35.04,-89.98],['MIA','Miami',25.79,-80.29],['MKE','Milwaukee',42.95,-87.90],
+    ['MSN','Madison',43.14,-89.34],['MSP','Minneapolis',44.88,-93.22],['MSY','New Orleans',29.99,-90.26],
+    ['OKC','Oklahoma City',35.39,-97.60],['OMA','Omaha',41.30,-95.89],['ORD','Chicago',41.98,-87.90],
+    ['ORF','Norfolk',36.89,-76.20],['PDX','Portland',45.59,-122.60],['PHL','Philadelphia',39.87,-75.24],
+    ['PHX','Phoenix',33.43,-112.01],['PIT','Pittsburgh',40.49,-80.23],['RDU','Raleigh-Durham',35.88,-78.79],
+    ['RIC','Richmond',37.51,-77.32],['RSW','Fort Myers',26.54,-81.76],['SAN','San Diego',32.73,-117.19],
+    ['SAT','San Antonio',29.53,-98.47],['SAV','Savannah',32.13,-81.20],['SDF','Louisville',38.17,-85.74],
+    ['SEA','Seattle',47.45,-122.31],['SFO','San Francisco',37.62,-122.38],['SJC','San Jose',37.36,-121.93],
+    ['SJU','San Juan',18.44,-66.00],['SLC','Salt Lake City',40.79,-111.98],['SMF','Sacramento',38.70,-121.59],
+    ['STL','St. Louis',38.75,-90.37],['TPA','Tampa',27.98,-82.53],['TUL','Tulsa',36.20,-95.89],
+    ['TUS','Tucson',32.12,-110.94],['YUL','Montreal',45.47,-73.74],['YVR','Vancouver',49.19,-123.18],
+    ['YYZ','Toronto',43.68,-79.63],['MEX','Mexico City',19.44,-99.07],['LHR','London',51.47,-0.45]
+  ];
+  function nearestAirport(lat, lon) {
+    var R = 3958.8, rad = Math.PI / 180, best = null;
+    AIRPORTS.forEach(function (a) {
+      var dLat = (a[2] - lat) * rad, dLon = (a[3] - lon) * rad;
+      var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat * rad) * Math.cos(a[2] * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      var mi = 2 * R * Math.asin(Math.min(1, Math.sqrt(x)));
+      if (!best || mi < best.mi) best = { code: a[0], city: a[1], mi: mi };
+    });
+    return best;
   }
   function liveText() { return 'Live prices from ' + (fromCity || ORIGIN) + ' on Google Flights \u2197'; }
   function liveLink(dest, out, ret) {
@@ -559,6 +599,56 @@
     dlg.addEventListener('close', function () { if (lb.opener && lb.opener.focus) lb.opener.focus(); });
   }
 
+  /* ---------- From / To search box ---------- */
+  function initSearch() {
+    var f = $('td-from'), to = $('td-to'), dep = $('td-depart'), ret = $('td-return');
+    var go = $('td-search'), loc = $('td-locate'), msg = $('td-loc-status'), list = $('td-airports');
+    if (!f) return;
+    if (list) AIRPORTS.forEach(function (a) { list.appendChild(h('option', { value: a[0], label: a[1] + ' (' + a[0] + ')' })); });
+    try { fromCity = cleanFrom(localStorage.getItem('td-from')); } catch (e) { fromCity = ''; }
+    f.value = fromCity;
+    var today = new Date().toISOString().slice(0, 10);
+    if (dep) dep.min = today;
+    if (ret) ret.min = today;
+
+    function drawGo() {
+      if (!go) return;
+      var dest = to ? cleanFrom(to.value) : '';
+      go.href = flightsUrl(dest, dep && dep.value, ret && ret.value, fromCity || null);
+      go.textContent = 'Search live fares' + (fromCity ? ' from ' + fromCity : '') + (dest ? ' to ' + dest : '') + ' \u2197';
+      go.setAttribute('aria-label', go.textContent.replace(' \u2197', '') + ' on Google Flights (opens in a new tab)');
+    }
+    function setFrom() {
+      fromCity = cleanFrom(f.value);
+      try { if (fromCity) localStorage.setItem('td-from', fromCity); else localStorage.removeItem('td-from'); } catch (e) { /* private mode */ }
+      refreshLive(); refreshEstimates(); drawGo();
+    }
+    f.addEventListener('input', setFrom);
+    [to, ret].forEach(function (el) { if (el) el.addEventListener('input', drawGo); });
+    if (dep) dep.addEventListener('input', function () { if (ret) ret.min = dep.value || today; drawGo(); });
+    drawGo();
+
+    if (loc) loc.addEventListener('click', function () {
+      if (!navigator.geolocation || !window.isSecureContext) {
+        msg.textContent = "Location isn't available in this browser. Type your airport instead.";
+        return;
+      }
+      loc.disabled = true;
+      msg.textContent = 'Finding your nearest airport\u2026';
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var a = nearestAirport(pos.coords.latitude, pos.coords.longitude);
+        loc.disabled = false;
+        f.value = a.code; setFrom();
+        msg.textContent = 'Nearest major airport: ' + a.city + ' (' + a.code + '), about ' + Math.round(a.mi) + ' miles away. Change it if you fly from somewhere else.';
+      }, function (err) {
+        loc.disabled = false;
+        msg.textContent = err && err.code === 1
+          ? 'Location access was blocked. Type your airport instead, or allow location in your browser settings.'
+          : "Couldn't get your location. Type your airport instead.";
+      }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+    });
+  }
+
   /* ---------- init ---------- */
   function safely(fn, data, boxId) {
     try { fn(data); } catch (e) { var b = $(boxId); if (b) setState(b, 'error', ERR); }
@@ -571,17 +661,7 @@
       travelers = n >= 1 && n <= 50 ? n : 1;
       refreshEstimates();
     });
-    var f = $('td-from');
-    if (f) {
-      try { fromCity = cleanFrom(localStorage.getItem('td-from')); } catch (e) { fromCity = ''; }
-      f.value = fromCity;
-      f.addEventListener('input', function () {
-        fromCity = cleanFrom(f.value);
-        try { if (fromCity) localStorage.setItem('td-from', fromCity); else localStorage.removeItem('td-from'); } catch (e) { /* private mode */ }
-        refreshLive();
-        refreshEstimates();
-      });
-    }
+    initSearch();
     ['td-f-budget', 'td-f-month', 'td-f-interest', 'td-f-nonstop', 'td-f-planned'].forEach(function (id) {
       $(id).addEventListener('change', drawExplore);
     });
