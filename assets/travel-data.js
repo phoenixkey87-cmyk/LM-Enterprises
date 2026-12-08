@@ -198,7 +198,7 @@
     var box = $('td-fares-body');
     if (!data || !Array.isArray(data.deals)) return setState(box, 'error', ERR);
     var origins = Array.isArray(data.origins) && data.origins.length ? data.origins
-      : [{ airport: data.origin || ORIGIN, label: data.origin || ORIGIN, updated_at: data.updated_at, deals: data.deals }];
+      : [{ airport: data.origin || ORIGIN, label: (data.origin || ORIGIN) === 'STL' ? 'St. Louis' : (data.origin || ORIGIN), updated_at: data.updated_at, deals: data.deals }];
     origins = origins.filter(function (o) { return o && Array.isArray(o.deals) && o.deals.length; });
     if (!origins.length) return setState(box, 'empty', 'No fare deals found in the latest update. Check back soon.');
     fares.origins = origins; fares.data = data;
@@ -221,7 +221,7 @@
     });
     prev.addEventListener('click', function () { showFares(fares.i - 1); });
     next.addEventListener('click', function () { showFares(fares.i + 1); });
-    box.appendChild(h('div', { class: 'td-car-bar' }, [prev, tabs, next]));
+    if (origins.length > 1) box.appendChild(h('div', { class: 'td-car-bar' }, [prev, tabs, next]));
     box.appendChild(h('p', { class: 'td-car-count', id: 'td-fares-where', 'aria-live': 'polite' }));
     box.appendChild(h('div', { id: 'td-fares-slide', role: 'tabpanel', class: 'td-car-slide' }));
 
@@ -259,7 +259,7 @@
     if (tab.scrollIntoView && tab.parentNode.scrollWidth > tab.parentNode.clientWidth) {
       tab.parentNode.scrollLeft = tab.offsetLeft - tab.parentNode.clientWidth / 2 + tab.clientWidth / 2;
     }
-    $('td-fares-where').textContent = 'Round-trip deals from ' + o.label + ' (' + o.airport + '), city ' + (fares.i + 1) + ' of ' + n;
+    $('td-fares-where').textContent = 'Round-trip deals from ' + o.label + ' (' + o.airport + ')' + (n > 1 ? ', city ' + (fares.i + 1) + ' of ' + n : '');
     updatedNote('td-fares-updated', o.updated_at);
     var stale = isStale(o.updated_at);
     var grid = h('div', { class: 'td-grid' });
