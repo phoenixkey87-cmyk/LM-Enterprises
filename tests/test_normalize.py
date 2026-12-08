@@ -81,9 +81,14 @@ class Normalizers(unittest.TestCase):
         self.assertIsNone(N.pick_property(F.HOTEL_AUTOCOMPLETE, "Anatole Hotel Hanoi"))
 
 
+def all_sections(cfg):
+ cfg["sections"] = {"explore": True, "calendar": True, "stays": True}
+ return cfg
+
+
 class Budget(unittest.TestCase):
     def cfg(self):
-        return json.loads((HERE.parent / "data" / "config.json").read_text(encoding="utf-8"))
+        return all_sections(json.loads((HERE.parent / "data" / "config.json").read_text(encoding="utf-8")))
 
     def test_plan_counts_first_run_then_cached(self):
         cfg = self.cfg()
@@ -91,7 +96,7 @@ class Budget(unittest.TestCase):
         first = T.plan_calls(cfg, {"airports": {}, "hotels": {}}, None, now)
         self.assertEqual(first["hotels autocomplete"], 3)
         self.assertEqual(first["hotel photos"], 3)
-        self.assertEqual(first["flights deals"], 1)
+        self.assertEqual(first["flights deals"], len(cfg["deals"]["origins"]))
         self.assertLessEqual(sum(first.values()), cfg["max_calls_per_run"])
         lookup = {"airports": {d["id"]: "XXX" for d in cfg["destinations"]},
                   "hotels": {h["id"]: "t" for d in cfg["destinations"] for h in d.get("hotels", [])}}
@@ -137,7 +142,7 @@ class FakeClient:
 
 class EndToEnd(unittest.TestCase):
     def setUp(self):
-        self.cfg = json.loads((HERE.parent / "data" / "config.json").read_text(encoding="utf-8"))
+        self.cfg = all_sections(json.loads((HERE.parent / "data" / "config.json").read_text(encoding="utf-8")))
         self.now = datetime(2026, 9, 1, 12, 0, tzinfo=timezone.utc)
 
     def validate(self, out):
@@ -181,6 +186,35 @@ class EndToEnd(unittest.TestCase):
         self.assertIsNone(hotel["property_token"])
         self.assertIsNone(hotel["nightly_rate"])
         self.assertEqual(hotel["photos"], [])
+
+
+class DealsCarousel(unittest.TestCase):
+    def setUp(self):
+        self.cfg = json.loads((HERE.parent / "data" / "config.json").read_text(encoding="utf-8"))
+        self.now = datetime(2026, 9, 1, 12, 0, tzinfo=timezone.utc)
+
+    def test_live_config_only_fetches_deals_one_per_city(self):
+        client = FakeClient()
+        planned = T.plan_calls(self.cfg, {"airports": {}, "hotels": {}}, None, self.now)
+        out, _ = T.run(self.cfg, {"airports": {}, "hotels": {}}, {}, client, self.now)
+        self.assertEqual(sum(planned.values()), len(self.cfg["deals"]["origins"]))
+        self.assertEqual(client.calls, sum(planned.values()))
+        self.assertEqual(set(out), {"fares"})
+        self.assertEqual([o["airport"] for o in out["fares"]["origins"]],
+                         [o["airport"] for o in self.cfg["deals"]["origins"]])
+        EndToEnd.validate(self, out)
+
+    def test_failed_city_keeps_previous_deals_and_timestamp(self):
+        class FailIAH(FakeClient):
+            def get(self, engine, **p):
+                if p.get("departure_id") == "IAH":
+                    raise T.ApiError("boom")
+                return super().get(engine, **p)
+        prev = {"fares": {"origins": [{"airport": "IAH", "label": "Houston", "updated_at": "2026-08-20T00:00:00Z", "deals": []}]}}
+        out, warnings = T.run(self.cfg, {"airports": {}, "hotels": {}}, prev, FailIAH(), self.now)
+        iah = [o for o in out["fares"]["origins"] if o["airport"] == "IAH"][0]
+        self.assertEqual(iah["updated_at"], "2026-08-20T00:00:00Z")
+        self.assertTrue(any("IAH" in w for w in warnings))
 
 
 if __name__ == "__main__":

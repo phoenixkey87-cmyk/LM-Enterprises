@@ -19,7 +19,24 @@
     "calendar_round_trip_days": 7,
     "explore_travel_duration": 2
   },
-  "deals": { "max_items": 12 },
+  "_sections": "Turn data blocks on/off. explore, calendar and stays are no longer shown on the page, so they are off to save SerpApi calls.",
+  "sections": { "explore": false, "calendar": false, "stays": false },
+  "_deals": "Fare Deals carousel: one SerpApi call per city per run. Each extra city adds 1 call per run (about 9 a month).",
+  "deals": {
+    "max_items": 9,
+    "origins": [
+      { "airport": "STL", "label": "St. Louis" },
+      { "airport": "IAH", "label": "Houston" },
+      { "airport": "ATL", "label": "Atlanta" },
+      { "airport": "DFW", "label": "Dallas" },
+      { "airport": "LAX", "label": "Los Angeles" },
+      { "airport": "ORD", "label": "Chicago" },
+      { "airport": "JFK", "label": "New York" },
+      { "airport": "MIA", "label": "Miami" },
+      { "airport": "CLT", "label": "Charlotte" },
+      { "airport": "DCA", "label": "Washington, DC" }
+    ]
+  },
   "explore": {
     "interests": [
       { "key": "popular", "id": "0", "label": "Popular" },

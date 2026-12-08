@@ -1,0 +1,71 @@
+/* Phoenix Travel: Start Planning questionnaire dialog. Same palette as phoenix-travel.html. */
+.hero .cta-buttons { margin-top: 2rem; }
+.nav-right { display: flex; align-items: center; gap: 1.5rem; }
+.nav .btn-nav { padding: 0.55rem 1.3rem; font-size: 0.82rem; }
+button.btn { border: 0; cursor: pointer; font-family: inherit; }
+button.btn-secondary { border: 2px solid #4fc3f7; }
+
+dialog.plan-dlg {
+  width: min(760px, 94vw); max-height: 92vh; margin: auto; padding: 0;
+  background: linear-gradient(145deg, #111827, #1a2332); color: #e0e6ed;
+  border: 1px solid #1e3a5f; border-radius: 20px; overflow: auto;
+}
+dialog.plan-dlg::backdrop { background: rgba(5, 8, 14, 0.85); }
+.plan-head { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+  padding: 1.5rem 1.75rem 1rem; background: #111827; border-bottom: 1px solid #1e3a5f; }
+.plan-head h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: #fff; }
+.plan-head p { color: #90a4ae; font-size: 0.88rem; margin-top: 0.3rem; }
+.plan-x { background: transparent; border: 1px solid #1e3a5f; color: #fff; border-radius: 50%; width: 2.4rem; height: 2.4rem; font-size: 1.2rem; cursor: pointer; flex: none; }
+.plan-body { padding: 1.25rem 1.75rem 1.75rem; }
+
+.plan-form fieldset { min-width: 0; border: 1px solid #1e3a5f; border-radius: 14px; padding: 1rem 1.2rem 1.2rem; margin-bottom: 1.1rem; }
+.plan-form legend { padding: 0 0.5rem; font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #4fc3f7; }
+.plan-form legend small { font-family: 'Inter', sans-serif; font-size: 0.75rem; color: #78909c; margin-left: 0.4rem; }
+.plan-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem 1rem; }
+.plan-grid .full { grid-column: 1 / -1; }
+.plan-grid > *, .plan-services > * { min-width: 0; }
+.plan-form input:not([type=checkbox]), .plan-form select, .plan-form textarea { width: 100%; min-width: 0; }
+.plan-form label.fld { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.82rem; font-weight: 600; color: #cfd8dc; }
+.plan-form .req { color: #4fc3f7; }
+.plan-form input[type=text], .plan-form input[type=email], .plan-form input[type=tel], .plan-form input[type=number],
+.plan-form input[type=date], .plan-form select, .plan-form textarea {
+  background: #0a0f1a; color: #fff; border: 1px solid #1e3a5f; border-radius: 10px;
+  padding: 0.65rem 0.8rem; font: inherit; font-size: 0.9rem; font-weight: 400; color-scheme: dark;
+}
+.plan-form textarea { min-height: 5.5rem; resize: vertical; }
+.plan-form input:focus, .plan-form select:focus, .plan-form textarea:focus { border-color: #4fc3f7; outline: none; }
+.plan-form :focus-visible, .plan-dlg button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+.plan-services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+.plan-services label { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.7rem 0.8rem; border: 1px solid #1e3a5f; border-radius: 10px; cursor: pointer; background: #0d1422; }
+.plan-services label:has(input:checked) { border-color: #4fc3f7; background: rgba(79, 195, 247, 0.08); }
+.plan-services strong { display: block; color: #fff; font-size: 0.9rem; }
+.plan-services span { color: #90a4ae; font-size: 0.78rem; line-height: 1.4; }
+.plan-form input[type=checkbox] { width: 1.1rem; height: 1.1rem; accent-color: #4fc3f7; flex: none; margin-top: 0.15rem; }
+.plan-check { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.85rem; color: #cfd8dc; }
+
+.plan-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: flex-end; margin-top: 0.5rem; }
+.plan-status { flex: 1 1 100%; text-align: right; color: #ffab91; font-size: 0.85rem; min-height: 1.2em; }
+.plan-done { text-align: center; padding: 2rem 1rem; }
+.plan-done h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #fff; margin-bottom: 0.6rem; }
+.plan-done p { color: #b0bec5; margin-bottom: 1.5rem; }
+.plan-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.plan-dlg [hidden] { display: none !important; }
+
+@media (max-width: 600px) {
+  .plan-grid, .plan-services { grid-template-columns: minmax(0, 1fr); }
+  .plan-head, .plan-body { padding-left: 1.1rem; padding-right: 1.1rem; }
+  .plan-head h2 { font-size: 1.3rem; }
+  dialog.plan-dlg { width: 100%; max-width: 100%; max-height: 100%; height: 100%; border-radius: 0; border: 0; }
+  .plan-actions { justify-content: stretch; }
+  .plan-actions .btn { flex: 1 1 auto; text-align: center; }
+  .plan-status { text-align: center; }
+  /* 16px inputs stop iPhone Safari from zooming in when a field is tapped */
+  .plan-form input[type=text], .plan-form input[type=email], .plan-form input[type=tel], .plan-form input[type=number],
+  .plan-form input[type=date], .plan-form select, .plan-form textarea { font-size: 16px; }
+  .nav-right { gap: 0.9rem; }
+  .nav .btn-nav { padding: 0.7rem 1.1rem; min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 420px) {
+  .nav .back-link { display: none; }
+}
