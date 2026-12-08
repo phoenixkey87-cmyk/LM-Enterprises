@@ -1162,11 +1162,15 @@
         }
     </style>
     <link rel="stylesheet" href="assets/travel-data.css">
+    <link rel="stylesheet" href="assets/plan-form.css">
 </head>
 <body>
     <nav class="nav">
         <a href="index.html" class="logo">LM <span>Enterprises</span></a>
-        <a href="index.html" class="back-link">&larr; Back to Home</a>
+        <div class="nav-right">
+            <a href="index.html" class="back-link">&larr; Back to Home</a>
+            <a href="#plan" class="btn btn-primary btn-nav" data-plan-open>Start Planning</a>
+        </div>
     </nav>
 
     <section class="hero">
@@ -1177,6 +1181,9 @@
             international adventures, and stress-free vacation planning. 
             Let me handle the details while you enjoy the journey.
         </p>
+        <div class="cta-buttons">
+            <a href="#plan" class="btn btn-primary" data-plan-open>Start Planning</a>
+        </div>
     </section>
 
     <!-- Current Sale Banner Carousel -->
@@ -1413,7 +1420,7 @@
             <h2>Ready to Plan Your Next Trip?</h2>
             <p>Let Phoenix Travel turn your ideas into a personalized travel experience.</p>
             <div class="cta-buttons">
-                <a href="mailto:key.phoeniixtravel@gmail.com" class="btn btn-primary">Start Planning</a>
+                <a href="#plan" class="btn btn-primary" data-plan-open>Start Planning</a>
                 <a href="mailto:key.phoeniixtravel@gmail.com?subject=Travel Consultation Request" class="btn btn-secondary">Request a Consultation</a>
             </div>
             <p class="cta-note">Submitting a travel inquiry does not begin the planning process. Planning begins after the applicable planning fee has been confirmed and paid.</p>
@@ -1712,6 +1719,133 @@
         });
     </script>
     <script src="assets/travel-data.js" defer></script>
+
+    <!-- Start Planning questionnaire (sent to Formspree; see assets/plan-form.js) -->
+    <dialog class="plan-dlg" id="plan-dlg" aria-labelledby="plan-title">
+        <div class="plan-head">
+            <div>
+                <h2 id="plan-title">Start Planning Your Trip</h2>
+                <p>Tell me about your trip so I can match it to the right services. Fields marked <span class="req">*</span> are required.</p>
+            </div>
+            <button type="button" class="plan-x" data-plan-close aria-label="Close">&times;</button>
+        </div>
+        <div class="plan-body">
+            <form class="plan-form" id="plan-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+                <div class="plan-hp" aria-hidden="true"><label>Leave blank <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
+                <fieldset>
+                    <legend>What services do you want? <small>Check all that apply</small></legend>
+                    <div class="plan-services">
+                        <label><input type="checkbox" name="services" value="Group Trip Planning"><div><strong>Group Trip Planning</strong><span>Group experiences, payment plans and bookings</span></div></label>
+                        <label><input type="checkbox" name="services" value="Hotel & Lodging"><div><strong>Hotel &amp; Lodging</strong><span>Boutique hotels to all-inclusive resorts</span></div></label>
+                        <label><input type="checkbox" name="services" value="Custom Itineraries"><div><strong>Custom Itineraries</strong><span>Day-by-day plans, excursions and dining</span></div></label>
+                        <label><input type="checkbox" name="services" value="Payment Plans"><div><strong>Payment Plans</strong><span>Lock in your trip and pay over time</span></div></label>
+                        <label><input type="checkbox" name="services" value="Special Occasions"><div><strong>Special Occasions</strong><span>Birthdays, anniversaries, bachelorettes</span></div></label>
+                        <label><input type="checkbox" name="services" value="Travel Consultation"><div><strong>Travel Consultation</strong><span>Advice on destinations, timing and budget</span></div></label>
+                    </div>
+                    <div class="plan-grid" style="margin-top:0.9rem">
+                        <label class="fld">Planning package
+                            <select name="package">
+                                <option value="">Not sure yet</option>
+                                <option>Weekend Getaway Planning</option>
+                                <option>Custom Travel Itinerary</option>
+                                <option>Multi-City / Complex Travel Planning</option>
+                                <option>Group Travel Planning</option>
+                            </select>
+                        </label>
+                        <label class="fld">Occasion
+                            <input type="text" name="occasion" maxlength="100" placeholder="e.g. 40th birthday, honeymoon">
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Who</legend>
+                    <div class="plan-grid">
+                        <label class="fld"><span>Your name <span class="req">*</span></span>
+                            <input type="text" id="pf-name" name="name" required maxlength="100" autocomplete="name">
+                        </label>
+                        <label class="fld"><span>Email <span class="req">*</span></span>
+                            <input type="email" name="email" required maxlength="150" autocomplete="email">
+                        </label>
+                        <label class="fld">Phone
+                            <input type="tel" name="phone" maxlength="30" autocomplete="tel">
+                        </label>
+                        <label class="fld"><span>Number of travelers <span class="req">*</span></span>
+                            <input type="number" name="travelers" required min="1" max="200" value="1" inputmode="numeric">
+                        </label>
+                        <label class="fld full">Who's traveling?
+                            <select name="group_type">
+                                <option value="">Choose one</option>
+                                <option>Solo</option><option>Couple</option><option>Family with kids</option>
+                                <option>Friends</option><option>Large group or organization</option>
+                            </select>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>What</legend>
+                    <label class="fld">Tell me about the trip you have in mind
+                        <textarea name="details" maxlength="2000" placeholder="Must-dos, travel style, hotel preferences, anything I should know"></textarea>
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>When</legend>
+                    <div class="plan-grid">
+                        <label class="fld">Departure date
+                            <input type="date" id="pf-depart" name="depart_date">
+                        </label>
+                        <label class="fld">Return date
+                            <input type="date" id="pf-return" name="return_date">
+                        </label>
+                        <label class="fld">No exact dates? Month, season or trip length
+                            <input type="text" name="timeframe" maxlength="100" placeholder="e.g. Spring 2027, about 7 nights">
+                        </label>
+                        <label class="plan-check" style="align-self:end;padding-bottom:0.7rem"><input type="checkbox" name="dates_flexible" value="Yes"> My dates are flexible</label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Where</legend>
+                    <div class="plan-grid">
+                        <label class="fld"><span>Destination(s) <span class="req">*</span></span>
+                            <input type="text" name="destination" required maxlength="150" placeholder="e.g. Bali, or 'not sure, somewhere warm'">
+                        </label>
+                        <label class="fld">Departing from
+                            <input type="text" id="pf-from" name="departing_from" maxlength="60" placeholder="City or airport">
+                        </label>
+                        <label class="fld full">Budget per person (excluding planning fee)
+                            <select name="budget">
+                                <option value="">Not sure yet</option>
+                                <option>Under $1,000</option><option>$1,000 to $2,500</option><option>$2,500 to $5,000</option>
+                                <option>$5,000 to $10,000</option><option>Over $10,000</option>
+                            </select>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <label class="plan-check" style="margin-bottom:1rem">
+                    <input type="checkbox" name="fee_ack" value="Yes" required>
+                    <span>I understand that submitting this questionnaire does not start planning. Planning begins after the planning fee is confirmed and paid. <span class="req">*</span></span>
+                </label>
+
+                <div class="plan-actions">
+                    <button type="button" class="btn btn-secondary" data-plan-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="plan-submit">Send to Phoenix Travel</button>
+                    <p class="plan-status" id="plan-status" role="status" aria-live="polite"></p>
+                </div>
+            </form>
+
+            <div class="plan-done" id="plan-done" hidden>
+                <h3>Thank you!</h3>
+                <p>Your questionnaire was sent. Keysha will review it and reach out by email.</p>
+                <button type="button" class="btn btn-primary" id="plan-done-close" data-plan-close>Close</button>
+            </div>
+        </div>
+    </dialog>
+    <script src="assets/plan-form.js" defer></script>
 
     <footer class="footer">
         <p>&copy; 2026 Phoenix Travel | <a href="index.html">LM Enterprises</a> | Keysha Strickland</p>
