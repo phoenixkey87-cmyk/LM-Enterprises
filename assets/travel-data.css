@@ -157,8 +157,17 @@ dialog.td-lb::backdrop { background: rgba(5, 8, 14, 0.92); }
 
 @media (max-width: 600px) {
   .tdata h3.td-h { font-size: 1.25rem; }
-  .td-months { grid-template-columns: 1fr; }
-  .td-day { min-height: 2.6rem; }
+  .td-field { font-size: 16px; } /* stops iPhone Safari zooming in on tap */
+  .td-group input.td-from { width: 100%; }
+  .td-card .cta { min-height: 44px; display: flex; align-items: center; justify-content: center; }
+  .td-live { padding: 0.35rem 0; }
+  .td-months { grid-template-columns: minmax(0, 1fr); }
+  .td-dow, .td-days { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+  .td-day { min-height: 2.6rem; padding: 1px; min-width: 0; overflow: hidden; }
+  .td-day .p { font-size: 0.58rem; letter-spacing: -0.02em; }
+  .td-cal-wrap { padding: 0.9rem; }
+  .td-filters .f { max-width: 100%; }
+  .td-filters select { max-width: 100%; }
   .td-stays { grid-template-columns: 1fr; }
   .td-group { padding: 1rem; }
 }

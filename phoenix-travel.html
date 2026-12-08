@@ -526,8 +526,8 @@
         }
 
         .sale-slide {
-            min-width: 100%;
-            flex-shrink: 0;
+            flex: 0 0 100%;
+            min-width: 0;
         }
 
         .sale-dots {
@@ -1158,6 +1158,50 @@
 
             .pricing-cta h2 {
                 font-size: 1.6rem;
+            }
+
+            .hero {
+                padding: 3rem 1.25rem 2rem;
+            }
+
+            .hero::before {
+                width: 100%;
+            }
+
+            .about-section {
+                padding: 2rem 1rem;
+            }
+
+            .about-container {
+                grid-template-columns: minmax(0, 1fr);
+                padding: 1.5rem;
+                gap: 1.5rem;
+            }
+
+            .about-content .stat-row {
+                justify-content: center;
+                gap: 1.25rem;
+            }
+
+            .addons-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .addon-item {
+                gap: 0.75rem;
+                padding: 0.9rem 1rem;
+            }
+
+            .addon-item .addon-name {
+                min-width: 0;
+            }
+
+            .sale-details {
+                gap: 1.25rem;
+            }
+
+            .sale-banner .btn {
+                margin: 0.3rem;
             }
         }
     </style>
