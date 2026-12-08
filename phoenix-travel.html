@@ -1436,8 +1436,8 @@
 
     <!-- Travel Ideas: pre-fetched fares and stays (data/*.json, refreshed daily by GitHub Actions) -->
     <section class="section tdata" id="travel-data" aria-labelledby="td-title">
-        <h2 class="section-title" id="td-title">Travel Ideas from St. Louis</h2>
-        <p class="section-subtitle">Current fares and stays to spark your next trip, refreshed daily</p>
+        <h2 class="section-title" id="td-title">Travel Ideas</h2>
+        <p class="section-subtitle">Current fares to spark your next trip, refreshed twice a week</p>
 
         <div class="td-notice">
             Search results are for planning inspiration. Phoenix Travel does not sell these fares or rooms directly. Planning fees apply.
@@ -1446,20 +1446,23 @@
         </div>
 
         <div class="td-group">
+            <label for="td-from">Flying from</label>
+            <input type="text" id="td-from" class="td-field td-from" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Airport or city, e.g. DFW or Chicago" aria-describedby="td-from-hint">
             <label for="td-travelers">Travelers in your group</label>
             <input type="number" id="td-travelers" class="td-field" min="1" max="50" value="1" inputmode="numeric">
-            <p class="hint">Multiplies the prices below for a quick group estimate. Estimate, not a quote. Hotels assume 2 travelers per room.</p>
+            <p class="hint" id="td-from-hint">Prices below are from St. Louis (STL). Enter your airport and every fare and calendar day gets a link to live prices from your city on Google Flights.</p>
+            <p class="hint">Travelers multiplies the prices for a quick group estimate. Estimate, not a quote.</p>
         </div>
 
         <!-- Fare Deals -->
-        <h3 class="td-h" id="td-fares-h">Fare Deals from St. Louis</h3>
+        <h3 class="td-h" id="td-fares-h">Fare Deals</h3>
         <p class="td-sub">Round-trip fares from STL, per person</p>
         <p class="td-updated" id="td-fares-updated"></p>
         <div id="td-fares-body" aria-busy="true" aria-labelledby="td-fares-h"><div class="td-state">Loading fare deals&hellip;</div></div>
 
         <!-- Explore -->
-        <h3 class="td-h" id="td-explore-h">Where Can I Go from St. Louis?</h3>
-        <p class="td-sub">Filter the latest fares by budget, month, interest, or nonstop</p>
+        <h3 class="td-h" id="td-explore-h">Where Can I Go?</h3>
+        <p class="td-sub">Filter the latest STL fares by budget, month, interest, or nonstop</p>
         <p class="td-updated" id="td-explore-updated"></p>
         <div class="td-filters" id="td-explore-filters" hidden>
             <div class="f"><label for="td-f-budget">Budget (per person)</label>
@@ -1479,7 +1482,7 @@
 
         <!-- Cheapest Dates -->
         <h3 class="td-h" id="td-cal-h">Cheapest Dates to Fly</h3>
-        <p class="td-sub">Lowest round-trip fare by departure date. Choose a route, then pick a day.</p>
+        <p class="td-sub">Lowest round-trip fare from STL by departure date. Choose a route, then pick a day to check live prices from your airport.</p>
         <p class="td-updated" id="td-cal-updated"></p>
         <div class="td-filters" id="td-route-field" hidden>
             <div class="f"><label for="td-route">Route</label><select id="td-route" class="td-field"></select></div>

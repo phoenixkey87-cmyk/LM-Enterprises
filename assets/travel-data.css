@@ -41,6 +41,10 @@
 }
 .td-group label { font-weight: 600; font-size: 0.9rem; color: #e0e6ed; }
 .td-group input { width: 5rem; }
+.td-group input.td-from { width: 17rem; max-width: 100%; }
+.td-live { display: block; color: #4fc3f7; font-size: 0.8rem; margin-bottom: 0.75rem; text-decoration: underline; text-underline-offset: 2px; }
+.td-live:hover { color: #fff; }
+.td-pick .td-live { margin: 0.4rem 0 0; }
 .td-group .hint { color: #78909c; font-size: 0.8rem; flex-basis: 100%; text-align: center; }
 
 .td-field {

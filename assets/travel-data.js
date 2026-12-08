@@ -100,6 +100,39 @@
   }
   function travelersLine() { return travelers > 1 ? 'Travelers: ' + travelers : null; }
 
+  /* ---------- Customer's home airport: live Google Flights links ---------- */
+  // Prices on this page are pre-fetched from STL. These links let a visitor check
+  // live prices from their own airport on Google Flights. No API calls are made here.
+  var fromCity = '', liveLinks = [];
+  function cleanFrom(v) {
+    v = String(v || '').replace(/[^A-Za-z .,'-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    return /^[A-Za-z]{3}$/.test(v) ? v.toUpperCase() : v;
+  }
+  function flightsUrl(dest, out, ret) {
+    var q = 'Flights to ' + dest + ' from ' + (fromCity || ORIGIN);
+    if (parseDay(out)) q += ' on ' + out;
+    if (parseDay(out) && parseDay(ret)) q += ' through ' + ret;
+    return 'https://www.google.com/travel/flights?q=' + encodeURIComponent(q);
+  }
+  function liveText() { return 'Live prices from ' + (fromCity || ORIGIN) + ' on Google Flights \u2197'; }
+  function liveLink(dest, out, ret) {
+    var a = h('a', { class: 'td-live', target: '_blank', rel: 'noopener noreferrer' });
+    var item = { el: a, dest: dest, out: out, ret: ret };
+    liveLinks.push(item);
+    drawLive(item);
+    return a;
+  }
+  function drawLive(it) {
+    it.el.href = flightsUrl(it.dest, it.out, it.ret);
+    it.el.textContent = liveText();
+    it.el.setAttribute('aria-label', liveText().replace(' \u2197', '') + ' for ' + it.dest + ' (opens in a new tab)');
+  }
+  function refreshLive() {
+    liveLinks = liveLinks.filter(function (it) { return document.body.contains(it.el); });
+    liveLinks.forEach(drawLive);
+  }
+  function fromLine() { return fromCity && fromCity !== ORIGIN ? 'Flying from: ' + fromCity + ' (fare shown is from ' + ORIGIN + ')' : null; }
+
   function loadJSON(name) {
     return fetch('data/' + name + '.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -143,14 +176,15 @@
         [d.airline, stopsText(d.stops)].filter(Boolean).join(' \u2022 ') || ''
       ]));
       if (priced) card.appendChild(est(d.price, 'flight')); else card.appendChild(h('div', { class: 'est' }));
+      card.appendChild(liveLink(code || d.destination, d.start_date, d.end_date));
       card.appendChild(ctaLink('Plan this trip with Phoenix', function (n) {
-        return mailHref('Trip inquiry: ' + d.destination + ' from ' + ORIGIN, [
+        return mailHref('Trip inquiry: ' + d.destination + ' from ' + (fromCity || ORIGIN), [
           'Hi Phoenix Travel,', '',
           "I'd like help planning a trip.",
           'Destination: ' + d.destination + (d.country ? ', ' + d.country : ''),
           'Dates: ' + (dates || 'flexible'),
           'Fare shown: ' + (priced ? 'starting from ' + money(d.price) + ' per person (Google Flights via SerpApi, updated ' + fmtUpdated(data.updated_at) + ', subject to change)' : 'not verified'),
-          n > 1 ? 'Travelers: ' + n : null, '',
+          fromLine(), n > 1 ? 'Travelers: ' + n : null, '',
           'I understand planning fees apply and that Phoenix does not sell fares directly.'
         ]);
       }));
@@ -242,13 +276,14 @@
         [d.airline, stopsText(d.stops)].filter(Boolean).join(' \u2022 ')
       ]));
       if (priced) card.appendChild(est(d.price, 'flight')); else card.appendChild(h('div', { class: 'est' }));
+      card.appendChild(liveLink(d.airport || d.name, d.start_date, d.end_date));
       card.appendChild(ctaLink('Plan this trip with Phoenix', function (n) {
-        return mailHref('Trip inquiry: ' + d.name + ' from ' + ORIGIN, [
+        return mailHref('Trip inquiry: ' + d.name + ' from ' + (fromCity || ORIGIN), [
           'Hi Phoenix Travel,', '', "I'd like help planning a trip.",
           'Destination: ' + d.name + (d.country ? ', ' + d.country : ''),
           'Dates: ' + (dates || 'flexible'),
           'Fare shown: ' + (priced ? 'starting from ' + money(d.price) + ' per person (Google Travel Explore via SerpApi, updated ' + fmtUpdated(data.updated_at) + ', subject to change)' : 'not verified'),
-          n > 1 ? 'Travelers: ' + n : null, '',
+          fromLine(), n > 1 ? 'Travelers: ' + n : null, '',
           'I understand planning fees apply and that Phoenix does not sell fares directly.'
         ]);
       }));
@@ -364,15 +399,16 @@
           var dep = fmtDay(it.outbound_date, true), ret = it.return_date ? fmtDay(it.return_date, true) : null;
           pickEl.appendChild(h('div', null, [
             h('strong', { text: 'Depart ' + dep + (ret ? ', return ' + ret : '') }), ' \u2022 from ' + money(it.price) + ' per person',
-            est(it.price, 'flight')
+            est(it.price, 'flight'),
+            liveLink(r.arrival, it.outbound_date, it.return_date)
           ]));
           pickEl.appendChild(ctaLink('Plan this trip with Phoenix', function (n) {
-            return mailHref('Trip inquiry: ' + r.name + ' from ' + ORIGIN, [
+            return mailHref('Trip inquiry: ' + r.name + ' from ' + (fromCity || ORIGIN), [
               'Hi Phoenix Travel,', '', "I'd like help planning a trip.",
               'Destination: ' + r.name + ' (' + r.arrival + ')',
               'Dates: depart ' + dep + (ret ? ', return ' + ret : ''),
               'Fare shown: starting from ' + money(it.price) + ' per person round trip (Google Flights via SerpApi, updated ' + fmtUpdated(r.updated_at) + ', subject to change)',
-              n > 1 ? 'Travelers: ' + n : null, '',
+              fromLine(), n > 1 ? 'Travelers: ' + n : null, '',
               'I understand planning fees apply and that Phoenix does not sell fares directly.'
             ]);
           }));
@@ -535,6 +571,17 @@
       travelers = n >= 1 && n <= 50 ? n : 1;
       refreshEstimates();
     });
+    var f = $('td-from');
+    if (f) {
+      try { fromCity = cleanFrom(localStorage.getItem('td-from')); } catch (e) { fromCity = ''; }
+      f.value = fromCity;
+      f.addEventListener('input', function () {
+        fromCity = cleanFrom(f.value);
+        try { if (fromCity) localStorage.setItem('td-from', fromCity); else localStorage.removeItem('td-from'); } catch (e) { /* private mode */ }
+        refreshLive();
+        refreshEstimates();
+      });
+    }
     ['td-f-budget', 'td-f-month', 'td-f-interest', 'td-f-nonstop', 'td-f-planned'].forEach(function (id) {
       $(id).addEventListener('change', drawExplore);
     });
