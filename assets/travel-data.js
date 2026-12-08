@@ -157,10 +157,37 @@
       grid.appendChild(card);
     });
     clear(box); box.removeAttribute('aria-busy'); box.appendChild(grid);
+    clampRows(box, grid, { rows: ROWS });
   }
 
+  /* ---------- Show cards in rows (2 rows, then "Show more") ---------- */
+  var ROWS = 2, clampers = {};
+  function clampRows(box, grid, state) {
+    var cards = grid.children;
+    var btn = h('button', { type: 'button', class: 'btn btn-secondary td-more' });
+    function cols() {
+      var t = window.getComputedStyle(grid).gridTemplateColumns;
+      return t && t !== 'none' ? t.trim().split(/\s+/).length : 1;
+    }
+    function apply() {
+      var limit = cols() * state.rows, left = cards.length - limit;
+      for (var i = 0; i < cards.length; i++) cards[i].hidden = i >= limit;
+      btn.hidden = left <= 0;
+      btn.textContent = 'Show more (' + Math.max(left, 0) + ' more)';
+    }
+    btn.addEventListener('click', function () { state.rows += ROWS; apply(); });
+    box.appendChild(btn);
+    clampers[box.id] = apply;
+    apply();
+  }
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { Object.keys(clampers).forEach(function (k) { clampers[k](); }); }, 150);
+  });
+
   /* ---------- Explore ---------- */
-  var explore = { data: null, shown: 12 };
+  var explore = { data: null };
   function renderExplore(data) {
     var box = $('td-explore-body');
     if (!data || !Array.isArray(data.destinations)) { $('td-explore-filters').hidden = true; return setState(box, 'error', ERR); }
@@ -199,7 +226,7 @@
     clear(box); box.removeAttribute('aria-busy');
     if (!list.length) { box.appendChild(h('div', { class: 'td-state', text: 'No destinations match these filters. Try widening your budget or month.' })); return; }
     var grid = h('div', { class: 'td-grid' });
-    list.slice(0, explore.shown).forEach(function (d) {
+    list.forEach(function (d) {
       var priced = isNum(d.price) && !stale;
       var dates = fmtRange(d.start_date, d.end_date);
       var card = h('article', { class: 'td-card' + (d.planned ? ' planned' : '') + (stale ? ' is-stale' : '') });
@@ -228,11 +255,7 @@
       grid.appendChild(card);
     });
     box.appendChild(grid);
-    if (list.length > explore.shown) {
-      var more = h('button', { type: 'button', class: 'btn btn-secondary td-more', text: 'Show more (' + (list.length - explore.shown) + ' left)' });
-      more.addEventListener('click', function () { explore.shown += 12; drawExplore(); });
-      box.appendChild(more);
-    }
+    clampRows(box, grid, { rows: ROWS });
   }
 
   /* ---------- Heat-map calendar (used by flights and hotels) ---------- */
@@ -513,7 +536,7 @@
       refreshEstimates();
     });
     ['td-f-budget', 'td-f-month', 'td-f-interest', 'td-f-nonstop', 'td-f-planned'].forEach(function (id) {
-      $(id).addEventListener('change', function () { explore.shown = 12; drawExplore(); });
+      $(id).addEventListener('change', drawExplore);
     });
     initLightbox();
     Promise.all([loadJSON('fares'), loadJSON('explore'), loadJSON('calendar')]).then(function (r) {
