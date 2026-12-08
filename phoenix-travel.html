@@ -1206,11 +1206,6 @@
                     </div>
                 </div>
             </div>
-
-            <div class="sale-dots" id="sale-dots">
-                <button class="sale-dot active" onclick="goToSlide(0)" aria-label="Show slide 1"></button>
-                <button class="sale-dot" onclick="goToSlide(1)" aria-label="Show slide 2"></button>
-            </div>
         </div>
     </section>
 
@@ -1684,38 +1679,6 @@
     </section>
 
     <script>
-        // Sale carousel - auto-rotate every 15 seconds
-        var currentSlide = 0;
-        var totalSlides = 2;
-        var saleTimer;
-
-        function updateSlides() {
-            var slides = document.getElementById('sale-slides');
-            var dots = document.querySelectorAll('.sale-dot');
-            slides.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
-            dots.forEach(function(dot, i) {
-                dot.classList.toggle('active', i === currentSlide);
-            });
-        }
-
-        function goToSlide(index) {
-            currentSlide = index;
-            updateSlides();
-            resetSaleTimer();
-        }
-
-        function nextSlide() {
-            currentSlide = (currentSlide + 1) % totalSlides;
-            updateSlides();
-        }
-
-        function resetSaleTimer() {
-            clearInterval(saleTimer);
-            saleTimer = setInterval(nextSlide, 15000);
-        }
-
-        resetSaleTimer();
-
         // Destinations carousel scroll
         function scrollCarousel(direction) {
             var track = document.getElementById('carousel-track');
