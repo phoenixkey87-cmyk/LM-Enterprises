@@ -663,10 +663,9 @@
     });
     initSearch();
     initLightbox();
-    Promise.all([loadJSON('fares'), loadJSON('calendar')]).then(function (r) {
+    Promise.all([loadJSON('fares')]).then(function (r) {
       r.forEach(useStale);
       safely(renderFares, r[0], 'td-fares-body');
-      safely(renderCalendar, r[1], 'td-cal-body');
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
