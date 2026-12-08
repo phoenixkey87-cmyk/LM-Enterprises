@@ -662,15 +662,11 @@
       refreshEstimates();
     });
     initSearch();
-    ['td-f-budget', 'td-f-month', 'td-f-interest', 'td-f-nonstop', 'td-f-planned'].forEach(function (id) {
-      $(id).addEventListener('change', drawExplore);
-    });
     initLightbox();
-    Promise.all([loadJSON('fares'), loadJSON('explore'), loadJSON('calendar')]).then(function (r) {
+    Promise.all([loadJSON('fares'), loadJSON('calendar')]).then(function (r) {
       r.forEach(useStale);
       safely(renderFares, r[0], 'td-fares-body');
-      safely(renderExplore, r[1], 'td-explore-body');
-      safely(renderCalendar, r[2], 'td-cal-body');
+      safely(renderCalendar, r[1], 'td-cal-body');
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
